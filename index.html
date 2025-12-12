@@ -1,0 +1,5212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Class Connect – College ERP Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --error: #f97373;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2933;
+      --success: #22c55e;
+      --warning: #fbbf24;
+      --danger: #ef4444;
+      --scrollbar: #374151;
+      --radius: 10px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #111827 0, #020617 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar);
+      border-radius: 4px;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 1100px;
+      margin: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #020617 0, #020617 50%, #020617 100%);
+      box-shadow: 0 25px 50px rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: radial-gradient(circle at top left, #111827 0, #020617 65%);
+    }
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 180deg,
+        #3b82f6,
+        #22c55e,
+        #a855f7,
+        #f97316,
+        #3b82f6
+      );
+      padding: 2px;
+    }
+    .logo-inner {
+      border-radius: inherit;
+      background: #020617;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7eb;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    header span.subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    header .user-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 16px;
+      overflow: auto;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.65);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .field {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.55);
+    }
+    .field .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      border: 1px solid transparent;
+      background: #111827;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      border-color: transparent;
+      box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.5);
+    }
+    .btn-secondary {
+      background: #020617;
+      border-color: #1f2937;
+    }
+    .btn-secondary:hover {
+      background: #020617;
+      border-color: #374151;
+    }
+    .btn-disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .link {
+      font-size: 12px;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .link:hover {
+      text-decoration: underline;
+    }
+    .inline-message {
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .inline-error {
+      color: var(--error);
+    }
+    .inline-info {
+      color: var(--muted);
+    }
+    .layout-two {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .layout-two {
+        grid-template-columns: 1fr;
+      }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1f2937;
+      color: var(--muted);
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+    .badge {
+      display: inline-flex;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: 1px solid #1f2937;
+      color: var(--muted);
+      gap: 4px;
+      align-items: center;
+    }
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .table th,
+    .table td {
+      border: 1px solid #1f2937;
+      padding: 6px 6px;
+      text-align: center;
+    }
+    .table th {
+      background: #020617;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .table td {
+      background: #020617;
+    }
+    .table td.cell-clickable {
+      cursor: pointer;
+      position: relative;
+      transition: background 0.1s, transform 0.05s;
+    }
+    .table td.cell-clickable:hover {
+      background: #02061f;
+      transform: translateY(-1px);
+    }
+    .time-label {
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+    }
+    .subject-name {
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .poll-badge {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--success);
+    }
+    .faculty-map {
+      margin-top: 12px;
+      font-size: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 6px;
+    }
+    .faculty-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .faculty-item span.code {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .faculty-item span.name {
+      color: var(--muted);
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 20;
+    }
+    .overlay.active {
+      display: flex;
+    }
+    .overlay-panel {
+      width: 95%;
+      max-width: 900px;
+      max-height: 90vh;
+      background: #020617;
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1.2fr);
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.9);
+    }
+    @media (max-width: 800px) {
+      .overlay-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+    .overlay-main {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-right: 1px solid #111827;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+    .overlay-side {
+      padding: 14px 16px;
+      background: #020617;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+    .overlay-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .overlay-header-row h3 {
+      font-size: 14px;
+    }
+    .overlay-header-row span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .btn-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-icon:hover {
+      border-color: #374151;
+    }
+    .faculty-hero {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top left, #0f172a 0, #020617 65%);
+      border: 1px solid #1f2937;
+    }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #020617;
+      border: 1px dashed #374151;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .avatar span.initials {
+      font-size: 18px;
+      font-weight: 600;
+      color: #4b5563;
+    }
+    .faculty-meta {
+      flex: 1;
+    }
+    .faculty-meta .name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .faculty-meta .subject {
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .faculty-meta .note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .feedback-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .feedback-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border 0.15s, color 0.15s, transform 0.05s;
+    }
+    .feedback-btn.active-like {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.08);
+      color: var(--success);
+    }
+    .feedback-btn.active-dislike {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.08);
+      color: var(--danger);
+    }
+    .feedback-btn:hover {
+      background: #02061f;
+      transform: translateY(-0.5px);
+    }
+    .poll-summary {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .poll-bar {
+      margin-top: 4px;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid #111827;
+      overflow: hidden;
+      display: flex;
+    }
+    .poll-bar-like {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #4ade80);
+    }
+    .poll-bar-dislike {
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #f97373);
+    }
+    .topic-card {
+      margin-top: 6px;
+      padding: 8px;
+      border-radius: 10px;
+      background: #020617;
+      border: 1px solid #1f2937;
+    }
+    .topic-card h4 {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .topic-card p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .comment-box {
+      margin-top: 10px;
+      border-radius: 10px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .comment-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .comment-input-row textarea {
+      flex: 1;
+      resize: vertical;
+      min-height: 46px;
+      max-height: 120px;
+      font-size: 12px;
+    }
+    .comment-send {
+      flex: 0 0 auto;
+      align-self: flex-end;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #f9fafb;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6);
+    }
+    .comment-send:hover {
+      filter: brightness(1.05);
+    }
+    .comments-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+      margin-top: 4px;
+    }
+    .comment-item {
+      display: flex;
+      gap: 8px;
+    }
+    .comment-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .comment-body {
+      flex: 1;
+    }
+    .comment-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .comment-name {
+      font-weight: 600;
+    }
+    .comment-meta {
+      color: var(--muted);
+    }
+    .comment-text {
+      font-size: 12px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .home-hero {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(
+        135deg,
+        rgba(59, 130, 246, 0.22),
+        rgba(8, 47, 73, 0.5)
+      );
+      border: 1px solid rgba(59, 130, 246, 0.6);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .home-hero-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .home-scroller {
+      font-size: 12px;
+      color: #e5e7eb;
+      white-space: nowrap;
+      overflow: hidden;
+      position: relative;
+    }
+    .home-scroller span {
+      position: relative;
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 10s linear infinite;
+    }
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-100%);
+      }
+    }
+    .home-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .home-actions .btn {
+      flex: 1;
+      justify-content: center;
+      min-width: 140px;
+    }
+
+    /* CONNECT */
+    .connect-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(220px, 1.1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .connect-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .tweet {
+      display: flex;
+      gap: 9px;
+      padding: 8px 10px;
+      border-bottom: 1px solid #0f172a;
+    }
+    .tweet:last-child {
+      border-bottom: none;
+    }
+    .tweet-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .tweet-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .tweet-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .tweet-name {
+      font-weight: 600;
+    }
+    .tweet-username {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .tick-blue {
+      color: #3b82f6;
+      font-size: 12px;
+    }
+    .tick-gold {
+      color: #facc15;
+      font-size: 12px;
+    }
+    .tweet-text {
+      font-size: 13px;
+    }
+    .tweet-meta-row {
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tweet-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+    }
+    .tweet-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 2px 6px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tweet-action-btn:hover {
+      background: #02061f;
+      color: var(--text);
+    }
+    .tweet-action-btn span.count {
+      font-size: 11px;
+    }
+    .tweet-liked {
+      color: var(--danger);
+    }
+    .tweet-bookmarked {
+      color: var(--warning);
+    }
+
+    /* Add DM button style */
+    .tweet-dm {
+      color: #3b82f6;
+    }
+
+    .connect-sidebar {
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      padding: 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .account-card {
+      border-radius: 10px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      padding: 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .account-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .account-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .account-value {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .small-link {
+      font-size: 11px;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Notices */
+    .notices-card {
+      border-radius: 10px;
+      background: #020617;
+      border: 1px solid #facc15;
+      padding: 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .notice-item {
+      font-size: 12px;
+      padding: 6px;
+      border-radius: 8px;
+      background: #020617;
+      border: 1px solid #1f2937;
+    }
+    .notice-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .notice-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* New tweet composer */
+    .tweet-composer {
+      border-radius: 10px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      padding: 8px 10px;
+      margin: 0 10px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tweet-composer textarea {
+      width: 100%;
+      min-height: 40px;
+      max-height: 100px;
+      resize: vertical;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--text);
+      outline: none;
+    }
+    .tweet-composer textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45);
+    }
+    .tweet-composer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .btn-tweet {
+      padding: 4px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #f9fafb;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-tweet:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-tweet:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+
+    /* Simple reply popup */
+    .reply-popup {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 420px;
+      width: 95%;
+      background: #020617;
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+      box-shadow: 0 20px 40px rgba(15,23,42,0.85);
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+    }
+    .reply-popup.active {
+      display: flex;
+    }
+    .reply-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .reply-popup-body {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .reply-popup textarea {
+      width: 100%;
+      min-height: 50px;
+      max-height: 100px;
+      resize: vertical;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--text);
+      outline: none;
+    }
+    .reply-popup textarea:focus {
+      border-color: var(--accent);
+    }
+    .reply-popup-footer {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    /* Profile Modal */
+    .profile-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .profile-modal.active {
+      display: flex;
+    }
+    .profile-modal-content {
+      width: 95%;
+      max-width: 500px;
+      max-height: 85vh;
+      background: #020617;
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+    }
+    .profile-modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .profile-modal-header h3 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .profile-modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .profile-hero {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top left, #0f172a 0, #020617 65%);
+      border: 1px solid #1f2937;
+    }
+    .profile-avatar-lg {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #111827;
+      border: 2px solid #374151;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .profile-info {
+      flex: 1;
+    }
+    .profile-info .name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .profile-info .username {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .profile-info .description {
+      font-size: 12px;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .profile-stats {
+      display: flex;
+      gap: 16px;
+      padding: 8px 0;
+    }
+    .profile-stat {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      font-size: 12px;
+    }
+    .profile-stat .count {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .profile-stat .label {
+      color: var(--muted);
+    }
+    .profile-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid #1f2937;
+      padding-bottom: 8px;
+    }
+    .profile-tab {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .profile-tab:hover {
+      background: #111827;
+    }
+    .profile-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .profile-tab-content {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 300px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .view-count {
+      font-size: 10px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* Resources Section Styles - New Feature */
+    .resources-section {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #020617;
+      border: 1px solid #1f2937;
+    }
+    .resources-section h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .resources-section h4 .resource-icon {
+      color: var(--accent);
+    }
+    .resources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .resource-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #1f2937;
+      transition: background 0.15s, border 0.15s, transform 0.1s;
+    }
+    .resource-item:hover {
+      background: #111827;
+      border-color: var(--accent);
+      transform: translateX(2px);
+    }
+    .resource-item a {
+      flex: 1;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .resource-item a:hover {
+      color: var(--accent);
+    }
+    .resource-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .resource-icon-box.pdf {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .resource-icon-box.youtube {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .resource-icon-box.link {
+      background: rgba(59, 130, 246, 0.15);
+      color: #3b82f6;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .resource-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .resource-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .resource-meta {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .resource-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .no-resources {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px;
+    }
+
+    /* DM Chat Modal Styles */
+    .dm-chat-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 35;
+    }
+    .dm-chat-modal.active {
+      display: flex;
+    }
+    .dm-chat-content {
+      width: 95%;
+      max-width: 500px;
+      height: 85vh;
+      background: #020617;
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+    }
+    .dm-chat-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+    }
+    .dm-chat-header-info {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .dm-chat-header-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dm-chat-header-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .dm-chat-header-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .dm-chat-header-status {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .dm-chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #0a0e1a;
+    }
+    .dm-message {
+      display: flex;
+      gap: 8px;
+      max-width: 75%;
+      animation: messageSlideIn 0.2s ease-out;
+    }
+    @keyframes messageSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .dm-message.sent {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+    .dm-message.received {
+      align-self: flex-start;
+    }
+    .dm-message-bubble {
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dm-message.sent .dm-message-bubble {
+      background: #1e40af;
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+    .dm-message.received .dm-message-bubble {
+      background: #1f2937;
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .dm-message-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.6);
+      justify-content: flex-end;
+    }
+    .dm-message.received .dm-message-meta {
+      color: var(--muted);
+    }
+    .dm-message-tick {
+      font-size: 11px;
+    }
+    .dm-tick-single {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .dm-tick-double {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .dm-tick-blue {
+      color: #3b82f6;
+    }
+    .dm-chat-input-area {
+      padding: 12px 16px;
+      border-top: 1px solid #1f2937;
+      background: #0f172a;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .dm-chat-input {
+      flex: 1;
+      background: #020617;
+      border: 1px solid #1f2937;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      outline: none;
+      resize: none;
+      max-height: 100px;
+    }
+    .dm-chat-input:focus {
+      border-color: var(--accent);
+    }
+    .dm-send-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .dm-send-btn:hover {
+      background: #2563eb;
+    }
+    .dm-send-btn:disabled {
+      background: #1f2937;
+      cursor: not-allowed;
+    }
+    .dm-sent-toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+      z-index: 40;
+      animation: toastSlideIn 0.3s ease-out;
+      display: none;
+    }
+    .dm-sent-toast.active {
+      display: block;
+    }
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .dm-list-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 35;
+    }
+    .dm-list-modal.active {
+      display: flex;
+    }
+    .dm-list-content {
+      width: 95%;
+      max-width: 450px;
+      max-height: 70vh;
+      background: #020617;
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+    }
+    .dm-list-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dm-list-header h3 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .dm-list-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .dm-list-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border-bottom: 1px solid #0f172a;
+    }
+    .dm-list-item:hover {
+      background: #0f172a;
+    }
+    .dm-list-item-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .dm-list-item-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .dm-list-item-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .dm-list-item-preview {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dm-list-item-time {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .empty-dm-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Features Grid for Faculty Home */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .feature-card {
+      background: #020617;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .feature-card:hover {
+      border-color: var(--accent);
+      background: #0a101f;
+      transform: translateY(-3px);
+    }
+    .icon-grid-circle {
+      width: 50px;
+      height: 50px;
+      background: var(--accent-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .icon-grid-circle .icon {
+      font-size: 24px;
+      color: var(--accent);
+    }
+    .feature-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    
+    /* Faculty timetable specific styles */
+    .faculty-cell-disabled {
+      opacity: 0.4;
+      cursor: not-allowed !important;
+      background: #0a0a0a !important;
+    }
+    .faculty-cell-enabled {
+      border: 2px solid var(--accent) !important;
+      cursor: pointer;
+    }
+
+    /* Role Selection Screen */
+    .role-selection {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 40px 20px;
+    }
+    .role-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+    }
+    .role-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 400px;
+    }
+    .role-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .role-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 28px 36px;
+      background: #020617;
+      border: 2px solid #1f2937;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 180px;
+    }
+    .role-btn:hover {
+      border-color: var(--accent);
+      background: #0a101f;
+    }
+    .role-btn-icon {
+      font-size: 42px;
+    }
+    .role-btn-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .role-btn-desc {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Faculty Password Screen */
+    .faculty-password-screen {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+    .faculty-password-screen .field {
+      margin-bottom: 16px;
+    }
+
+    /* Branch Selection */
+    .branch-selection {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 30px;
+    }
+    .branch-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 28px;
+      background: #020617;
+      border: 2px solid #1f2937;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 300px;
+    }
+    .branch-btn:hover {
+      border-color: var(--accent);
+      background: #0a101f;
+    }
+    .branch-btn-icon {
+      font-size: 28px;
+    }
+    .branch-btn-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .branch-unavailable {
+      opacity: 0.6;
+    }
+
+    /* Faculty Overlay Styles */
+    .faculty-overlay-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .faculty-profile-section {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px;
+      background: #020617;
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+    }
+    .faculty-profile-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    .faculty-profile-info {
+      flex: 1;
+    }
+    .faculty-profile-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .faculty-profile-subject {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .faculty-profile-stats {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topic-description-section {
+      padding: 16px;
+      background: #020617;
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+    }
+    .topic-description-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .topic-description-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .topic-edit-textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      background: #0f172a;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    /* WhatsApp-style Upload Section */
+    .upload-section {
+      padding: 16px;
+      background: #020617;
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+    }
+    .upload-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .upload-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .upload-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 20px;
+      background: #0f172a;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 80px;
+    }
+    .upload-btn:hover {
+      background: #1e293b;
+      border-color: var(--accent);
+    }
+    .upload-btn-icon {
+      font-size: 24px;
+    }
+    .upload-btn-text {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .upload-btn.pdf-btn .upload-btn-icon { color: #ef4444; }
+    .upload-btn.youtube-btn .upload-btn-icon { color: #ef4444; }
+    .upload-btn.link-btn .upload-btn-icon { color: #3b82f6; }
+    .upload-btn.image-btn .upload-btn-icon { color: #22c55e; }
+
+    .upload-form {
+      display: none;
+      padding: 12px;
+      background: #0f172a;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .upload-form.active {
+      display: block;
+    }
+    .upload-form-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .upload-form .field {
+      margin-bottom: 10px;
+    }
+    .upload-form .field label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .upload-form .field input {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .uploaded-resources {
+      margin-top: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .uploaded-resource-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #0f172a;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .uploaded-resource-icon {
+      font-size: 16px;
+    }
+    .uploaded-resource-title {
+      flex: 1;
+      color: var(--text);
+    }
+    .uploaded-resource-delete {
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Positivity Meter */
+    .positivity-section {
+      padding: 16px;
+      background: #020617;
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+    }
+    .positivity-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .positivity-meter {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .positivity-bar-container {
+      flex: 1;
+      height: 12px;
+      background: #1f2937;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .positivity-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #86efac);
+      border-radius: 6px;
+      transition: width 0.3s;
+    }
+    .positivity-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #22c55e;
+      min-width: 50px;
+      text-align: right;
+    }
+    .positivity-stats {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .positivity-stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .positivity-stat.likes { color: #22c55e; }
+    .positivity-stat.dislikes { color: #ef4444; }
+
+    /* Anonymous Comments Section */
+    .anonymous-comments-section {
+      padding: 16px;
+      background: #020617;
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+    }
+    .anonymous-comments-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .anonymous-comment {
+      padding: 12px;
+      background: #0f172a;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    .anonymous-comment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .anonymous-label {
+      font-size: 11px;
+      color: var(--muted);
+      background: #1f2937;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .anonymous-comment-time {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .anonymous-comment-text {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .faculty-reply-input {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .faculty-reply-input input {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 12px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      color: var(--text);
+    }
+    .faculty-reply-btn {
+      padding: 8px 14px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .faculty-reply-sent {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #0a2f1f;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #22c55e;
+      border-left: 3px solid #22c55e;
+    }
+
+    /* Upload Notice Modal */
+    .notice-upload-section {
+      padding: 12px;
+      background: #0f172a;
+      border-radius: 10px;
+      margin: 10px;
+      border: 1px solid #facc15;
+    }
+    .notice-upload-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #facc15;
+      margin-bottom: 10px;
+    }
+    .notice-upload-input {
+      width: 100%;
+      padding: 10px;
+      background: #020617;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      resize: vertical;
+      min-height: 60px;
+      margin-bottom: 10px;
+    }
+    .notice-upload-btn {
+      padding: 8px 16px;
+      background: #facc15;
+      color: #020617;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .notice-upload-btn:hover {
+      background: #eab308;
+    }
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="logo">Class Connect</div>
+      <div class="header-right">
+        <span class="badge" id="roleBadge" style="display:none;">
+          <span class="dot"></span>
+          <span id="roleText">Student</span>
+        </span>
+        <span class="badge">
+          <span class="dot"></span>
+          Demo Mode
+        </span>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- ROLE SELECTION SCREEN -->
+      <section id="screen-role-select" class="card">
+        <div class="role-selection">
+          <div class="role-title">Welcome to Class Connect</div>
+          <div class="role-subtitle">
+            Select your role to continue. Students and Faculty have different features and access levels.
+          </div>
+          <div class="role-buttons">
+            <div class="role-btn" id="btnStudentRole">
+              <div class="role-btn-icon">🎓</div>
+              <div class="role-btn-text">Student Register</div>
+              <div class="role-btn-desc">Access timetable, give feedback, connect with campus</div>
+            </div>
+            <div class="role-btn" id="btnFacultyRole">
+              <div class="role-btn-icon">👨‍🏫</div>
+              <div class="role-btn-text">Faculty Register</div>
+              <div class="role-btn-desc">Upload resources, view feedback, post notices</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FACULTY PASSWORD SCREEN -->
+      <section id="screen-faculty-password" class="card" style="display:none;">
+        <div class="faculty-password-screen">
+          <div class="card-title">Faculty Verification</div>
+          <div class="card-subtitle">
+            Enter the faculty password to access the faculty portal. This ensures only authorized faculty can access this section.
+          </div>
+          <div class="field">
+            <label for="facultyPassword">Faculty Password</label>
+            <input type="password" id="facultyPassword" placeholder="Enter faculty password" />
+          </div>
+          <div id="facultyPasswordError" class="inline-message" style="margin-bottom:10px;"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnVerifyFacultyPassword">Verify & Continue</button>
+            <button class="btn btn-secondary" id="btnBackToRoleSelect">Back</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FACULTY LOGIN SCREEN -->
+      <section id="screen-faculty-login" class="card" style="display:none;">
+        <div class="card-title">Faculty Login</div>
+        <div class="card-subtitle">
+          Login with your faculty credentials to access the faculty portal.
+        </div>
+        <div class="layout-two">
+          <div>
+            <div class="field">
+              <label for="facultyLoginEmail">Email address</label>
+              <input type="email" id="facultyLoginEmail" placeholder="faculty@srisivani.edu" />
+            </div>
+            <div class="field">
+              <label for="facultyLoginPassword">Password</label>
+              <input type="password" id="facultyLoginPassword" placeholder="Enter your password" />
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnFacultyLogin">Login</button>
+            </div>
+            <div id="facultyLoginInfo" class="inline-message" style="margin-top:6px;"></div>
+            <div class="btn-row" style="margin-top:6px;">
+              <span class="link" id="linkBackToRoleFromLogin">Back to Role Selection</span>
+            </div>
+          </div>
+          <div>
+            <div class="badge">
+              <span class="dot"></span>
+              Faculty Portal
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:6px;">
+              For demo purposes, enter any email and password to proceed as DBMS faculty.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BRANCH SELECTION SCREEN -->
+      <section id="screen-branch-select" class="card" style="display:none;">
+        <div class="branch-selection">
+          <div class="card-title">Select Branch</div>
+          <div class="card-subtitle">
+            Choose the branch you want to view the timetable for.
+          </div>
+          <div class="branch-btn" id="btnBranchCSE">
+            <div class="branch-btn-icon">💻</div>
+            <div class="branch-btn-text">Computer Science and Engineering (CSE)</div>
+          </div>
+          <div class="branch-btn branch-unavailable" id="btnBranchECE">
+            <div class="branch-btn-icon">📡</div>
+            <div class="branch-btn-text">Electronics and Communication Engineering (ECE)</div>
+          </div>
+          <div class="btn-row" style="margin-top:20px;">
+            <button class="btn btn-secondary" id="btnBackToFacultyHome">Back to Home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FACULTY HOME SCREEN -->
+      <section id="screen-faculty-home" class="card" style="display:none;">
+        <div class="card-title">Faculty Dashboard</div>
+        <div class="card-subtitle">
+          Welcome to the faculty portal. Access your classes, view student feedback, and manage resources.
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card" id="facultyTimeTableCard">
+            <div class="icon-grid-circle">
+              <span class="icon">📅</span>
+            </div>
+            <h4>Time Table</h4>
+            <p>View timetable and manage your classes</p>
+          </div>
+          <div class="feature-card" id="facultyConnectCard">
+            <div class="icon-grid-circle">
+              <span class="icon">💬</span>
+            </div>
+            <h4>Connect</h4>
+            <p>Post updates and notices to students</p>
+          </div>
+          <div class="feature-card" id="facultyProfileCard">
+            <div class="icon-grid-circle">
+              <span class="icon">👤</span>
+            </div>
+            <h4>My Profile</h4>
+            <p>View and edit your faculty profile</p>
+          </div>
+          <div class="feature-card" id="facultyLogoutCard">
+            <div class="icon-grid-circle">
+              <span class="icon">🚪</span>
+            </div>
+            <h4>Logout</h4>
+            <p>Return to role selection</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FACULTY TIMETABLE SCREEN -->
+      <section id="screen-faculty-timetable" class="card" style="display:none;">
+        <div class="card-title">Faculty Timetable - CSE</div>
+        <div class="card-subtitle">
+          Click on your subject (DBMS) to view feedback, upload resources, and reply to student queries. Other subjects are disabled for this demo.
+        </div>
+
+        <div id="facultyTimetableArea"></div>
+
+        <div class="btn-row" style="margin-top:16px;">
+          <button class="btn btn-secondary" id="btnBackFromFacultyTimetable">Back to Home</button>
+        </div>
+      </section>
+
+      <!-- FACULTY CONNECT SCREEN -->
+      <section id="screen-faculty-connect" class="card" style="display:none;">
+        <div class="card-title">Connect - Faculty View</div>
+        <div class="card-subtitle">
+          View campus posts, interact with students, and upload important notices.
+        </div>
+
+        <div class="connect-layout">
+          <!-- Feed -->
+          <div class="card" style="padding:10px 0;">
+            <div style="padding:0 10px 6px 10px;">
+              <span class="badge">
+                <span class="dot"></span>
+                Live campus posts
+              </span>
+            </div>
+
+            <!-- Notice Upload Section for Faculty -->
+            <div class="notice-upload-section">
+              <div class="notice-upload-title">📢 Upload Notice</div>
+              <textarea id="facultyNoticeInput" class="notice-upload-input" placeholder="Type your notice here... This will appear in the Very Important Notices section."></textarea>
+              <button class="notice-upload-btn" id="btnUploadNotice">Upload Notice</button>
+            </div>
+
+            <!-- Very Important Notices -->
+            <div class="notices-card" style="margin:8px 10px 6px 10px;">
+              <div style="font-size:12px;color:#facc15;font-weight:600;margin-bottom:4px;">
+                Very important Notices
+              </div>
+              <div id="facultyNoticesList"></div>
+            </div>
+
+            <!-- New tweet composer -->
+            <div class="tweet-composer">
+              <div style="font-size:12px;color:var(--muted);">
+                Share updates or announcements with students.
+              </div>
+              <textarea id="facultyTweetInput" placeholder="What would you like to share?"></textarea>
+              <div class="tweet-composer-footer">
+                <span>Posts are visible to all students and faculty.</span>
+                <button class="btn-tweet" id="btnFacultyPostTweet" disabled>Post</button>
+              </div>
+            </div>
+
+            <div id="facultyConnectFeed" style="max-height:420px;overflow-y:auto;"></div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="connect-sidebar">
+            <div class="card-title" style="font-size:14px;margin-bottom:4px;">
+              Faculty Account
+            </div>
+            <div class="account-card">
+              <div class="account-row" style="cursor:pointer;">
+                <div class="tweet-avatar" id="facultyAccountAvatar">MK</div>
+                <div>
+                  <div class="account-label">Logged in as</div>
+                  <div class="account-value" id="facultyAccountName">Mrs. K. Mohini Devi</div>
+                  <div style="font-size:11px;color:var(--muted);">@mohini_dbms</div>
+                  <span class="tick-blue">✓</span> Faculty
+                </div>
+              </div>
+              <div class="account-row">
+                <div class="account-label">Subject</div>
+                <div class="account-value" id="facultyAccountSubject">DBMS</div>
+              </div>
+              <div class="account-row">
+                <div class="account-label">Department</div>
+                <div class="account-value" id="facultyAccountDepartment">CSE</div>
+              </div>
+            </div>
+
+            <div class="account-card">
+              <div class="account-label">Quick Stats</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+                Classes Today: <strong style="color:var(--text);" id="facultyClassesToday">3</strong>
+              </div>
+              <div style="font-size:12px;color:var(--muted);">
+                Pending Queries: <strong style="color:var(--text);" id="facultyPendingQueries">5</strong>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:10px;">
+              <button class="btn btn-secondary" id="btnBackFromFacultyConnect">
+                Back to Home
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGIN (Student) -->
+      <section id="screen-login" class="card" style="display:none;">
+        <div class="card-title">Login to the student portal</div>
+        <div class="card-subtitle">
+          Authenticate with your college email or Google. If this is your first
+          time, you will be able to set up your profile after login.
+        </div>
+        <div class="layout-two">
+          <div>
+            <div class="field">
+              <label for="loginEmail">Email address</label>
+              <input type="email" id="loginEmail" placeholder="you@srisivani.edu" />
+            </div>
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="Enter your password" />
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnLogin">Login</button>
+              <button class="btn btn-secondary" id="btnGoogle">
+                Sign in with Google
+              </button>
+            </div>
+            <div id="loginInfo" class="inline-message" style="margin-top:6px;"></div>
+            <div class="btn-row" style="margin-top:6px;">
+              <span class="link" id="linkForgot">Forgot password?</span>
+              <span class="link" id="linkHelp">Help / Contact</span>
+            </div>
+          </div>
+          <div>
+            <div class="badge">
+              <span class="dot"></span>
+              Secure login
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:6px;">
+              Your data is stored securely. For demo purposes, enter any email
+              and password to proceed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE SETUP -->
+      <section id="screen-profile" class="card" style="display:none;">
+        <div class="card-title">Complete your profile</div>
+        <div class="card-subtitle">
+          Fill in your details so we can set up your timetable and connect features.
+        </div>
+        <div class="layout-two">
+          <div>
+            <!-- Name -->
+            <div class="field">
+              <label for="studentName">Your full name</label>
+              <input type="text" id="studentName" placeholder="e.g. Ravi Kumar" />
+            </div>
+
+            <!-- State -->
+            <div class="field">
+              <label for="studentState">State</label>
+              <select id="studentState">
+                <option value="">Select state</option>
+              </select>
+            </div>
+            <div id="stateMessage" class="inline-message"></div>
+
+            <!-- District -->
+            <div class="field">
+              <label for="studentDistrict">District (Andhra Pradesh only)</label>
+              <select id="studentDistrict" disabled>
+                <option value="">Select district</option>
+              </select>
+            </div>
+            <div id="districtMessage" class="inline-message"></div>
+
+            <!-- Institution -->
+            <div class="field">
+              <label for="institutionSelect">School / College selection</label>
+              <select id="institutionSelect" disabled>
+                <option value="">Select institution</option>
+              </select>
+            </div>
+            <div id="institutionMessage" class="inline-message"></div>
+
+            <!-- Course -->
+            <div class="field">
+              <label for="courseSelect">Course selection</label>
+              <select id="courseSelect" disabled>
+                <option value="">Select course</option>
+              </select>
+            </div>
+            <div id="courseMessage" class="inline-message"></div>
+
+            <!-- Year -->
+            <div class="field">
+              <label for="yearSelect">Year</label>
+              <select id="yearSelect" disabled>
+                <option value="">Select year</option>
+                <option value="1">1st year</option>
+                <option value="2">2nd year</option>
+                <option value="3">3rd year</option>
+                <option value="4">4th year</option>
+              </select>
+            </div>
+
+            <!-- Section -->
+            <div class="field">
+              <label for="sectionSelect">Section</label>
+              <select id="sectionSelect" disabled>
+                <option value="">Select section</option>
+                <option value="CSE A">CSE A</option>
+                <option value="CSE B">CSE B</option>
+                <option value="CSE C">CSE C</option>
+              </select>
+            </div>
+            <div id="sectionMessage" class="inline-message"></div>
+
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn btn-primary btn-disabled" id="btnCompleteProfile" disabled>
+                Complete registration
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="badge">
+              <span class="dot"></span>
+              Guided flow
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:6px;">
+              The portal is currently limited to
+              <br /><strong>Andhra Pradesh - Srikakulam - Sri Sivani College of Engineering - B.Tech CSE - CSE A - 2nd year</strong>.
+            </p>
+            <p style="font-size:12px;color:var(--muted);margin-top:6px;">
+              If your state, district, institution, course or section does not match this path, you will see precise "No data available" messages and the flow will stop for now.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOME -->
+      <section id="screen-home" class="card" style="display:none;">
+        <div class="card-title">Home</div>
+        <div class="card-subtitle">
+          Welcome to the student portal for Sri Sivani College of Engineering – CSE A.
+        </div>
+        <div class="home-hero">
+          <div class="home-hero-text">Welcome to student portal</div>
+          <div class="home-scroller">
+            <span>Welcome to student portal – II year CSE 2025–2026 – Realtime timetable and feedback – Connect with classmates &amp; faculty</span>
+          </div>
+        </div>
+        <div class="home-actions">
+          <button class="btn btn-primary" id="btnGoTimetable">Your TIME TABLE</button>
+          <button class="btn btn-secondary" id="btnGoConnect">Connect</button>
+        </div>
+      </section>
+
+      <!-- TIMETABLE -->
+      <section id="screen-timetable" class="card" style="display:none;">
+        <div class="card-title">CSE A – II year – TIME TABLE</div>
+        <div class="card-subtitle">
+          III/I CSE-A – 2025–2026. Realtime feedback enabled after each period ends.
+        </div>
+        <div class="badge" style="margin-bottom:6px;">
+          <span class="dot"></span>
+          <span style="margin-left:4px;">Realtime rule</span>
+          <span style="margin-left:4px;">You can open feedback only for classes that have already completed today.</span>
+        </div>
+        <table class="table" id="timetableTable">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Period 1<br><span class="time-label">8:50–9:50</span></th>
+              <th>Period 2<br><span class="time-label">9:50–10:50</span></th>
+              <th>Period 3<br><span class="time-label">10:50–11:50</span></th>
+              <th>Period 4<br><span class="time-label">11:50–12:50</span></th>
+              <th>Period 5<br><span class="time-label">1:40–2:30</span></th>
+              <th>Period 6<br><span class="time-label">2:30–3:20</span></th>
+              <th>Period 7<br><span class="time-label">3:20–4:10</span></th>
+              <th>Period 8<br><span class="time-label">4:10–5:00</span></th>
+            </tr>
+          </thead>
+          <tbody id="timetableBody"></tbody>
+        </table>
+        <div class="faculty-map" id="facultyMap"></div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-secondary" id="btnBackHomeFromTimetable">Back to Home</button>
+        </div>
+      </section>
+
+      <!-- CONNECT -->
+      <section id="screen-connect" class="card" style="display:none;">
+        <div class="card-title">Connect</div>
+        <div class="card-subtitle">
+          A Twitter-style feed for students and faculty of the college. Posts are mixed. Faculty have a blue tick, principal has a golden tick, and their posts appear first.
+        </div>
+
+        <div class="connect-layout">
+          <!-- Feed -->
+          <div class="card" style="padding:10px 0;">
+            <div style="padding:0 10px 6px 10px;">
+              <span class="badge">
+                <span class="dot"></span>
+                Live campus posts
+              </span>
+            </div>
+
+            <!-- Very Important Notices -->
+            <div class="notices-card" style="margin:8px 10px 6px 10px;">
+              <div style="font-size:12px;color:#facc15;font-weight:600;margin-bottom:4px;">
+                Very important Notices
+              </div>
+              <div id="noticesList"></div>
+            </div>
+
+            <!-- New tweet composer -->
+            <div class="tweet-composer">
+              <div style="font-size:12px;color:var(--muted);">
+                Share your opinion or campus update.
+              </div>
+              <textarea id="tweetInput" placeholder="What's happening in campus?"></textarea>
+              <div class="tweet-composer-footer">
+                <span id="tweetHint">Posts are visible only inside this college app.</span>
+                <button class="btn-tweet" id="btnPostTweet" disabled>Tweet</button>
+              </div>
+            </div>
+
+            <div id="connectFeed" style="max-height:420px;overflow-y:auto;"></div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="connect-sidebar">
+            <div class="card-title" style="font-size:14px;margin-bottom:4px;">
+              Your account
+            </div>
+            <div class="account-card" id="accountCard">
+              <div class="account-row" style="cursor:pointer;" id="openProfileBtn">
+                <div class="tweet-avatar" id="accountAvatar">ST</div>
+                <div>
+                  <div class="account-label">Logged in as</div>
+                  <div class="account-value" id="accountName">Student</div>
+                  <div style="font-size:11px;color:var(--muted);" id="accountUsername">@student</div>
+                </div>
+              </div>
+              <div class="profile-stats" id="sidebarStats">
+                <div class="profile-stat">
+                  <span class="count" id="sidebarFollowing">0</span>
+                  <span class="label">Following</span>
+                </div>
+                <div class="profile-stat">
+                  <span class="count" id="sidebarFollowers">0</span>
+                  <span class="label">Followers</span>
+                </div>
+              </div>
+              <div class="account-row">
+                <div class="account-label">Roll number</div>
+                <div class="account-value" id="accountRoll">Not set</div>
+              </div>
+              <div class="account-label">Description</div>
+              <textarea id="accountDescription" rows="2" placeholder="Add something about you"></textarea>
+              <div class="btn-row" style="margin-top:4px;">
+                <button class="btn btn-primary" id="btnSaveAccount">Save profile</button>
+                <button class="btn btn-secondary" id="btnViewProfile">View Profile</button>
+              </div>
+              <div style="font-size:11px;color:var(--muted);">
+                You can change your display name, roll number and description here.
+              </div>
+              <!-- Added DM button in sidebar -->
+              <div class="btn-row" style="margin-top:8px;">
+                <button class="btn btn-primary" id="btnOpenDMList">
+                  💬 Direct Messages
+                </button>
+              </div>
+            </div>
+
+            <div class="account-card">
+              <div class="account-label">Hint</div>
+              <div style="font-size:11px;color:var(--muted);">
+                Click on any name in the feed to view their profile. Click "View Profile" to see your tweets, replies, likes, and bookmarks.
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:10px;">
+              <button class="btn btn-secondary" id="btnBackHomeFromConnect">
+                Back to Home
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- OVERLAY: PERIOD FEEDBACK -->
+    <div class="overlay" id="overlayFeedback">
+      <div class="overlay-panel">
+        <div class="overlay-main">
+          <div class="overlay-header-row">
+            <div>
+              <h3 id="overlayTitle">Feedback</h3>
+              <span id="overlaySubtitle">Day / Period / Subject</span>
+            </div>
+            <button class="btn-icon" id="btnCloseOverlay">x</button>
+          </div>
+          <div class="faculty-hero">
+            <div class="avatar" id="overlayAvatar">
+              <span class="initials">?</span>
+            </div>
+            <div class="faculty-meta">
+              <div class="name" id="overlayFacultyName">Faculty name</div>
+              <div class="subject" id="overlayFacultySubject">Subject code</div>
+              <div class="note" id="overlayFacultyNote">
+                If a photo is not available, a blank placeholder avatar is shown.
+              </div>
+            </div>
+          </div>
+          <div class="topic-card">
+            <h4>Topic covered</h4>
+            <p id="overlayTopicText">
+              Topic for this period can be stored/edited by faculty in the backend. This is a placeholder description.
+            </p>
+          </div>
+
+          <!-- New Resources Section -->
+          <div class="resources-section">
+            <h4><span class="resource-icon">📚</span> Faculty Resources</h4>
+            <div class="resources-list" id="resourcesList">
+              <!-- Resources will be populated dynamically -->
+            </div>
+          </div>
+
+          <div class="feedback-actions">
+            <button class="feedback-btn" id="btnLike"><span>+1</span><span>Like</span></button>
+            <button class="feedback-btn" id="btnDislike"><span>-1</span><span>Dislike</span></button>
+          </div>
+          <div class="poll-summary" id="overlayPollSummary">
+            Poll: Be the first to vote about how this class was.
+          </div>
+          <div class="poll-bar">
+            <div class="poll-bar-like" id="pollBarLike" style="width:0%;"></div>
+            <div class="poll-bar-dislike" id="pollBarDislike" style="width:0%;"></div>
+          </div>
+          <div class="comment-box">
+            <div style="font-size:12px;color:var(--muted);">
+              Comment section: add your feedback about this specific class. Your comment will appear below, along with previous comments for this period.
+            </div>
+            <div class="comment-input-row">
+              <textarea id="commentInput" placeholder="Add your feedback about this class"></textarea>
+              <button class="comment-send" id="btnSendComment">
+                <span>Send</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="overlay-side">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">
+            Comments for this period
+          </div>
+          <div class="comments-list" id="commentsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reply popup -->
+    <div class="reply-popup" id="replyPopup">
+      <div class="reply-popup-header">
+        <span>Reply to a tweet</span>
+        <button class="btn-icon" id="btnCloseReply">x</button>
+      </div>
+      <div class="reply-popup-body" id="replyPopupMeta">
+        You are replying to this post.
+      </div>
+      <textarea id="replyInput" placeholder="Write your reply..."></textarea>
+      <div class="reply-popup-footer">
+        <button class="btn btn-secondary" id="btnCancelReply">Cancel</button>
+        <button class="btn btn-primary" id="btnSendReply">Reply</button>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="profile-modal" id="profileModal">
+      <div class="profile-modal-content">
+        <div class="profile-modal-header">
+          <h3 id="profileModalTitle">Profile</h3>
+          <button class="btn-icon" id="btnCloseProfile">x</button>
+        </div>
+        <div class="profile-modal-body">
+          <div class="profile-hero">
+            <div class="profile-avatar-lg" id="profileAvatar">ST</div>
+            <div class="profile-info">
+              <div class="name" id="profileName">Student</div>
+              <div class="username" id="profileUsername">@student</div>
+              <div class="description" id="profileDescription"></div>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <span class="count" id="profileFollowing">0</span>
+              <span class="label">Following</span>
+            </div>
+            <div class="profile-stat">
+              <span class="count" id="profileFollowers">0</span>
+              <span class="label">Followers</span>
+            </div>
+          </div>
+          <div class="profile-tabs">
+            <button class="profile-tab active" data-tab="tweets">Your Tweets</button>
+            <button class="profile-tab" data-tab="replies">Replies</button>
+            <button class="profile-tab" data-tab="likes">Likes</button>
+            <button class="profile-tab" data-tab="bookmarks">Bookmarks</button>
+          </div>
+          <div class="profile-tab-content" id="profileTabContent">
+            <!-- Dynamic content here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Added DM Chat Modal -->
+    <div class="dm-chat-modal" id="dmChatModal">
+      <div class="dm-chat-content">
+        <div class="dm-chat-header">
+          <div class="dm-chat-header-info">
+            <div class="dm-chat-header-avatar" id="dmChatAvatar">ST</div>
+            <div class="dm-chat-header-text">
+              <div class="dm-chat-header-name" id="dmChatName">Student</div>
+              <div class="dm-chat-header-status">Online</div>
+            </div>
+          </div>
+          <button class="btn-icon" id="btnCloseDMChat">×</button>
+        </div>
+        <div class="dm-chat-body" id="dmChatBody">
+          <!-- Messages will be rendered here -->
+        </div>
+        <div class="dm-chat-input-area">
+          <textarea class="dm-chat-input" id="dmChatInput" placeholder="Type a message..." rows="1"></textarea>
+          <button class="dm-send-btn" id="btnSendDM">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Added DM List Modal -->
+    <div class="dm-list-modal" id="dmListModal">
+      <div class="dm-list-content">
+        <div class="dm-list-header">
+          <h3>Direct Messages</h3>
+          <button class="btn-icon" id="btnCloseDMList">×</button>
+        </div>
+        <div class="dm-list-body" id="dmListBody">
+          <!-- DM conversations will be listed here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Added Sent Toast Notification -->
+    <div class="dm-sent-toast" id="dmSentToast">
+      ✓ Sent!
+    </div>
+
+    <!-- FACULTY FEEDBACK OVERLAY -->
+    <div class="overlay" id="overlayFacultyFeedback">
+      <div class="overlay-panel" style="max-width:700px;">
+        <div class="faculty-overlay-panel">
+          <div class="overlay-header-row">
+            <div>
+              <h3 id="facultyOverlayTitle">DBMS - Period 1</h3>
+              <span id="facultyOverlaySubtitle">Monday - Period 1</span>
+            </div>
+            <button class="btn-icon" id="btnCloseFacultyOverlay">x</button>
+          </div>
+
+          <!-- Faculty Profile Section -->
+          <div class="faculty-profile-section">
+            <div class="faculty-profile-avatar" id="facultyOverlayAvatar">MK</div>
+            <div class="faculty-profile-info">
+              <div class="faculty-profile-name" id="facultyOverlayName">Mrs. K. Mohini Devi</div>
+              <div class="faculty-profile-subject" id="facultyOverlaySubjectDetail">DBMS Faculty | CSE Department</div>
+              <div class="faculty-profile-stats">
+                <span id="facultyOverlayClassesToday">Classes Today: 3</span>
+                <span id="facultyOverlayTotalStudents">Total Students: 65</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic Description Section -->
+          <div class="topic-description-section">
+            <div class="topic-description-title">Topic Covered in This Class</div>
+            <div class="topic-description-text" id="facultyTopicText">
+              Introduction to Database Management Systems - Covered ER diagrams, entity relationships, and basic normalization concepts. Students practiced creating ER diagrams for sample scenarios.
+            </div>
+            <textarea class="topic-edit-textarea" id="facultyTopicEdit" placeholder="Edit or add topic description for this class..."></textarea>
+            <button class="btn btn-primary" style="margin-top:8px;font-size:12px;padding:6px 12px;" id="btnSaveTopic">Save Topic</button>
+          </div>
+
+          <!-- WhatsApp-style Upload Section -->
+          <div class="upload-section">
+            <div class="upload-section-title">Upload Resources for Students</div>
+            <div class="upload-buttons">
+              <div class="upload-btn pdf-btn" data-type="pdf">
+                <div class="upload-btn-icon">📄</div>
+                <div class="upload-btn-text">PDF</div>
+              </div>
+              <div class="upload-btn youtube-btn" data-type="youtube">
+                <div class="upload-btn-icon">▶️</div>
+                <div class="upload-btn-text">YouTube</div>
+              </div>
+              <div class="upload-btn link-btn" data-type="link">
+                <div class="upload-btn-icon">🔗</div>
+                <div class="upload-btn-text">Link</div>
+              </div>
+              <div class="upload-btn image-btn" data-type="image">
+                <div class="upload-btn-icon">🖼️</div>
+                <div class="upload-btn-text">Image</div>
+              </div>
+            </div>
+
+            <!-- Upload Form (hidden by default) -->
+            <div class="upload-form" id="uploadForm">
+              <div class="upload-form-title" id="uploadFormTitle">Upload PDF</div>
+              <div class="field">
+                <label for="uploadTitle">Title</label>
+                <input type="text" id="uploadTitle" placeholder="Enter resource title" />
+              </div>
+              <div class="field">
+                <label for="uploadUrl">URL</label>
+                <input type="text" id="uploadUrl" placeholder="Enter URL (e.g., https://...)" />
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btnUploadResource">Upload</button>
+                <button class="btn btn-secondary" id="btnCancelUpload">Cancel</button>
+              </div>
+            </div>
+
+            <!-- Uploaded Resources List -->
+            <div class="uploaded-resources" id="uploadedResourcesList"></div>
+          </div>
+
+          <!-- Positivity Meter -->
+          <div class="positivity-section">
+            <div class="positivity-title">Student Feedback Positivity</div>
+            <div class="positivity-meter">
+              <div class="positivity-bar-container">
+                <div class="positivity-bar" id="positivityBar" style="width:75%;"></div>
+              </div>
+              <div class="positivity-value" id="positivityValue">75%</div>
+            </div>
+            <div class="positivity-stats">
+              <div class="positivity-stat likes">
+                <span>👍</span>
+                <span id="positivityLikes">45 Likes</span>
+              </div>
+              <div class="positivity-stat dislikes">
+                <span>👎</span>
+                <span id="positivityDislikes">15 Dislikes</span>
+              </div>
+              <div class="positivity-stat">
+                <span>💬</span>
+                <span id="positivityComments">12 Comments</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Anonymous Comments Section -->
+          <div class="anonymous-comments-section">
+            <div class="anonymous-comments-title">Anonymous Student Feedback</div>
+            <div id="anonymousCommentsList">
+              <!-- Comments will be populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========== DATA =========== */
+    const STATES = [
+      "Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala",
+      "Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura",
+      "Uttar Pradesh","Uttarakhand","West Bengal"
+    ];
+
+    const AP_DISTRICTS = [
+      "Alluri Sitharama Raju","Anakapalli","Ananthapur (Anantapuramu)","Annamayya","Bapatla","Chittoor","Dr. B. R. Ambedkar Konaseema",
+      "East Godavari","Eluru","Guntur","Kadapa (YSR Kadapa)","Kakinada","Krishna","Kurnool","Nandyal","NTR","Palnadu","Parvathipuram Manyam",
+      "Prakasam","Srikakulam","Sri Potti Sriramulu Nellore","Sri Sathya Sai","Tirupati","Visakhapatnam","Vizianagaram","West Godavari"
+    ];
+
+    const INSTITUTIONS = [
+      "No data available",
+      "Government High School, Srikakulam LBS Colony",
+      "Kendriya Vidyalaya, Peddapadu",
+      "Jawahar School",
+      "Bhasyam School",
+      "Ravindra Bharathi School",
+      "Ravindrabharathi School",
+      "St Joseph's School",
+      "St Mary's Public School",
+      "Vignan Concept School",
+      "Vivekananda Vidya Nilayam",
+      "Government Junior College for Men, Srikakulam",
+      "Narayana Junior College, Srikakulam",
+      "Sri Chaitanya Junior College",
+      "Sri Pratibha Junior College",
+      "Sri Saikrishna Junior College",
+      "Sri Vikas Junior College",
+      "APSWR Junior College (Social Welfare) in Kanchili and others",
+      "Government Degree College (Men), Srikakulam",
+      "Government Degree College (Women), Srikakulam",
+      "Government Degree College, Narasannapeta",
+      "Ramleela Degree College, Amadalavalasa",
+      "Sagar Degree College, Amadalavalasa",
+      "Sri Chindirala Appa Rao Memorial Degree College, Rajam",
+      "Sree Satya Sai Degree College, Ranastalam",
+      "Sri Kota Durga Mahila Degree College, Palakonda",
+      "Aditya Institute of Technology and Management (AITAM), Tekkali",
+      "GMR Institute of Technology (GMRIT), Rajam",
+      "Sri Sivani College of Engineering, Chilakapalem, Etcherla",
+      "Sri Sivani Institute of Technology, Chilakapalem, Etcherla",
+      "Sri Venkateswara College of Engineering & Technology, Etcherla",
+      "Government Medical College (GMC), Srikakulam",
+      "Rajiv Gandhi Institute of Medical Sciences (RIMS), Srikakulam",
+      "Great Eastern Medical School and Hospital, Ragolu"
+    ];
+
+    const SIVANI_COURSES = [
+      "B.Tech (UG Engineering, 4 years) – Computer Science and Engineering (CSE)",
+      "B.Tech (UG Engineering, 4 years) – Electronics & Communications Engineering (ECE)",
+      "B.Tech (UG Engineering, 4 years) – Electrical and Electronics Engineering (EEE)",
+      "B.Tech (UG Engineering, 4 years) – Civil Engineering",
+      "B.Tech (UG Engineering, 4 years) – Mechanical Engineering",
+      "B.Tech (UG Engineering, 4 years) – Artificial Intelligence and Machine Learning",
+      "M.Tech (PG Engineering, 2 years) – Computer Science and Engineering",
+      "M.Tech (PG Engineering, 2 years) – Electronics & Communication Engineering",
+      "M.Tech (PG Engineering, 2 years) – VLSI Design",
+      "M.Tech (PG Engineering, 2 years) – Power Engineering / Power Electronics",
+      "M.Tech (PG Engineering, 2 years) – Digital Electronics and Communication Systems",
+      "MBA (PGDM Management, 2 years) – Master of Business Administration",
+      "MCA (Computer Applications, 3 years) – Master of Computer Applications",
+      "Diploma (Polytechnic After 10th, 3 years) – Civil Engineering",
+      "Diploma (Polytechnic After 10th, 3 years) – Mechanical Engineering",
+      "Diploma (Polytechnic After 10th, 3 years) – Electrical and Electronics Engineering",
+      "Diploma (Polytechnic After 10th, 3 years) – Computer Engineering / Computer Science Engineering"
+    ];
+
+    const FACULTY_MAP = {
+      DBMS: "Mrs. K. Mohini Devi",
+      OS: "Mr. S. Sudheer Kumar",
+      PS: "PS Faculty",
+      FLAT: "Mr. Ashok Kumar",
+      MEFA: "Mrs. Keerthana",
+      "DBMS LAB": "Mrs. K. Mohini Devi & Ms. Chandrakala",
+      "OS LAB": "Mr. S. Sudheer Kumar & K. Pavan Kumar",
+      "FULL STACK": "Mr. Amminandlu & Ms. Hima Bindu",
+      "DTI LAB": "Mr. Pradeep",
+      CRT: "P. Lakshmana",
+      SPORTS: "Sports faculty",
+      SEMINAR: "Seminar coordinator",
+      STUDY: "Self study",
+      "STUDY HOUR": "Self study",
+      COUNSELING: "Counselling / Remedial"
+    };
+
+    /* New Subject Resources Data - Faculty uploaded materials */
+    const SUBJECT_RESOURCES = {
+      DBMS: [
+        { type: "pdf", title: "DBMS Unit 1 - Introduction to Databases", url: "https://example.com/dbms-unit1.pdf", uploadedBy: "Mrs. K. Mohini Devi", date: "Dec 5, 2025" },
+        { type: "pdf", title: "ER Diagrams & Normalization Notes", url: "https://example.com/dbms-er.pdf", uploadedBy: "Mrs. K. Mohini Devi", date: "Dec 8, 2025" },
+        { type: "youtube", title: "SQL Basics Tutorial - Complete Guide", url: "https://www.youtube.com/watch?v=HXV3zeQKqGY", uploadedBy: "Mrs. K. Mohini Devi", date: "Dec 3, 2025" },
+        { type: "youtube", title: "Normalization in DBMS Explained", url: "https://www.youtube.com/watch?v=UrYLYV7WSHM", uploadedBy: "Mrs. K. Mohini Devi", date: "Dec 6, 2025" },
+        { type: "link", title: "W3Schools SQL Tutorial", url: "https://www.w3schools.com/sql/", uploadedBy: "Mrs. K. Mohini Devi", date: "Dec 1, 2025" }
+      ],
+      OS: [
+        { type: "pdf", title: "Operating Systems - Process Management", url: "https://example.com/os-process.pdf", uploadedBy: "Mr. S. Sudheer Kumar", date: "Dec 4, 2025" },
+        { type: "pdf", title: "Memory Management Concepts", url: "https://example.com/os-memory.pdf", uploadedBy: "Mr. S. Sudheer Kumar", date: "Dec 7, 2025" },
+        { type: "youtube", title: "Process Scheduling Algorithms", url: "https://www.youtube.com/watch?v=2h3eWaPx8SA", uploadedBy: "Mr. S. Sudheer Kumar", date: "Dec 2, 2025" },
+        { type: "youtube", title: "Deadlock in Operating Systems", url: "https://www.youtube.com/watch?v=UVo9mGARkhQ", uploadedBy: "Mr. S. Sudheer Kumar", date: "Dec 5, 2025" }
+      ],
+      PS: [
+        { type: "pdf", title: "Probability & Statistics - Unit 1", url: "https://example.com/ps-unit1.pdf", uploadedBy: "PS Faculty", date: "Dec 3, 2025" },
+        { type: "pdf", title: "Random Variables & Distributions", url: "https://example.com/ps-random.pdf", uploadedBy: "PS Faculty", date: "Dec 6, 2025" },
+        { type: "youtube", title: "Introduction to Probability", url: "https://www.youtube.com/watch?v=uzkc-qNVoOk", uploadedBy: "PS Faculty", date: "Dec 1, 2025" }
+      ],
+      FLAT: [
+        { type: "pdf", title: "Formal Languages - Introduction", url: "https://example.com/flat-intro.pdf", uploadedBy: "Mr. Ashok Kumar", date: "Dec 5, 2025" },
+        { type: "pdf", title: "Finite Automata Theory", url: "https://example.com/flat-fa.pdf", uploadedBy: "Mr. Ashok Kumar", date: "Dec 8, 2025" },
+        { type: "youtube", title: "DFA & NFA Explained", url: "https://www.youtube.com/watch?v=Bcen1W_uFEU", uploadedBy: "Mr. Ashok Kumar", date: "Dec 2, 2025" },
+        { type: "youtube", title: "Regular Expressions Tutorial", url: "https://www.youtube.com/watch?v=rhzKDrUiJVk", uploadedBy: "Mr. Ashok Kumar", date: "Dec 4, 2025" },
+        { type: "link", title: "JFLAP - Automata Simulator", url: "https://www.jflap.org/", uploadedBy: "Mr. Ashok Kumar", date: "Dec 1, 2025" }
+      ],
+      MEFA: [
+        { type: "pdf", title: "Managerial Economics - Basics", url: "https://example.com/mefa-basics.pdf", uploadedBy: "Mrs. Keerthana", date: "Dec 4, 2025" },
+        { type: "pdf", title: "Financial Analysis Methods", url: "https://example.com/mefa-finance.pdf", uploadedBy: "Mrs. Keerthana", date: "Dec 7, 2025" },
+        { type: "youtube", title: "Break Even Analysis", url: "https://www.youtube.com/watch?v=9QyYoJ3hK9U", uploadedBy: "Mrs. Keerthana", date: "Dec 3, 2025" }
+      ],
+      "DBMS LAB": [
+        { type: "pdf", title: "DBMS Lab Manual - Complete", url: "https://example.com/dbms-lab.pdf", uploadedBy: "Mrs. K. Mohini Devi", date: "Dec 1, 2025" },
+        { type: "youtube", title: "MySQL Installation & Setup", url: "https://www.youtube.com/watch?v=7S_tz1z_5bA", uploadedBy: "Ms. Chandrakala", date: "Dec 2, 2025" },
+        { type: "link", title: "MySQL Online Practice", url: "https://www.db-fiddle.com/", uploadedBy: "Mrs. K. Mohini Devi", date: "Dec 3, 2025" }
+      ],
+      "OS LAB": [
+        { type: "pdf", title: "OS Lab Experiments Guide", url: "https://example.com/os-lab.pdf", uploadedBy: "Mr. S. Sudheer Kumar", date: "Dec 2, 2025" },
+        { type: "youtube", title: "Linux Commands Tutorial", url: "https://www.youtube.com/watch?v=ZtqBQ68cfJc", uploadedBy: "K. Pavan Kumar", date: "Dec 4, 2025" }
+      ],
+      "FULL STACK": [
+        { type: "pdf", title: "Full Stack Development Roadmap", url: "https://example.com/fullstack-roadmap.pdf", uploadedBy: "Mr. Amminandlu", date: "Dec 3, 2025" },
+        { type: "youtube", title: "React.js Crash Course", url: "https://www.youtube.com/watch?v=w7ejDZ8SWv8", uploadedBy: "Ms. Hima Bindu", date: "Dec 5, 2025" },
+        { type: "youtube", title: "Node.js & Express Tutorial", url: "https://www.youtube.com/watch?v=Oe421EPjeBE", uploadedBy: "Mr. Amminandlu", date: "Dec 6, 2025" },
+        { type: "link", title: "FreeCodeCamp - Web Development", url: "https://www.freecodecamp.org/", uploadedBy: "Ms. Hima Bindu", date: "Dec 1, 2025" }
+      ],
+      "DTI LAB": [
+        { type: "pdf", title: "Digital Techniques Lab Manual", url: "https://example.com/dti-lab.pdf", uploadedBy: "Mr. Pradeep", date: "Dec 4, 2025" },
+        { type: "youtube", title: "Logic Gates Simulation", url: "https://www.youtube.com/watch?v=JQBRzsPhw2w", uploadedBy: "Mr. Pradeep", date: "Dec 5, 2025" }
+      ],
+      CRT: [
+        { type: "pdf", title: "Aptitude Practice Questions", url: "https://example.com/crt-aptitude.pdf", uploadedBy: "P. Lakshmana", date: "Dec 6, 2025" },
+        { type: "pdf", title: "Verbal Reasoning Guide", url: "https://example.com/crt-verbal.pdf", uploadedBy: "P. Lakshmana", date: "Dec 8, 2025" },
+        { type: "youtube", title: "Quantitative Aptitude Tricks", url: "https://www.youtube.com/watch?v=Yo84w9K9zIM", uploadedBy: "P. Lakshmana", date: "Dec 3, 2025" },
+        { type: "link", title: "IndiaBix - Practice Tests", url: "https://www.indiabix.com/", uploadedBy: "P. Lakshmana", date: "Dec 1, 2025" }
+      ]
+    };
+
+    const TIMETABLE = {
+      Monday:   ["OS","",   "DBMS LAB","DBMS LAB","DBMS","FLAT","MEFA","STUDY HOUR"],
+      Tuesday:  ["OS","OS LAB","OS LAB","",      "DBMS","PS","SEMINAR","CODING/LIB"],
+      Wednesday:["OS","FLAT","FLAT","DBMS","PS","MEFA","MEFA",""],
+      Thursday: ["DBMS","", "FULL STACK","FULL STACK","PS","CRT","SPORTS",""],
+      Friday:   ["FLAT","OS","PS","DBMS","MEFA","COUNSELING/REMEDIAL","", ""],
+      Saturday: ["FLAT","MEFA","OS","PS","DTI LAB","DTI LAB","STUDY HOUR",""]
+    };
+
+    const PERIODS = [
+      { idx: 1, start: "08:50", end: "09:50" },
+      { idx: 2, start: "09:50", end: "10:50" },
+      { idx: 3, start: "10:50", end: "11:50" },
+      { idx: 4, start: "11:50", end: "12:50" },
+      { idx: 5, start: "13:40", end: "14:30" },
+      { idx: 6, start: "14:30", end: "15:20" },
+      { idx: 7, start: "15:20", end: "16:10" },
+      { idx: 8, start: "16:10", end: "17:00" }
+    ];
+
+    /* 50 student tweets */
+    const TWEETS_STUDENTS = [
+      { name:"Ayesha Khan", username:"@ayesha_codes", text:"Wish our college Wi-Fi worked faster - uploading project builds takes forever" },
+      { name:"Rahul Menon", username:"@rahul_dev", text:"Our Machine Learning lab rocks! New GPU systems are game changers" },
+      { name:"Divya S", username:"@divya_studies", text:"Could we get a quiet study zone in Block-C library? Group talks ruin focus" },
+      { name:"Alex Mathew", username:"@alextechie", text:"Finally finished our IoT smart bin project - can't wait to demo it at Fest!" },
+      { name:"Pranav Rao", username:"@pranavrao_", text:"Mid-semester assignments all due the same week - wish timelines were spaced out" },
+      { name:"Harini Reddy", username:"@harinireads", text:"Love the new campus cafe! But prices could be friendlier for students" },
+      { name:"Tejaswini M", username:"@tejasmind", text:"Project mentor sessions helped a ton. Props to Prof. Anita for the guidance" },
+      { name:"Varun D", username:"@varun_dev", text:"Can someone fix the projector in LT-4? Class was half on guesswork today" },
+      { name:"Nishanth K", username:"@nishanthk", text:"Why is the CS department printer always offline when deadlines approach" },
+      { name:"Priya Nair", username:"@priyanair_", text:"We need more outdoor seating space near park lane Would be perfect for breaks!" },
+      { name:"Anup R", username:"@anupcodes", text:"Group project deadlines clash with club events Hoping admin rethinks schedule" },
+      { name:"Sneha Varma", username:"@sneha_varma", text:"Amazed at juniors' creativity in the hackathon! Great energy this year" },
+      { name:"Kiran G", username:"@kiran_gs", text:"New feedback portal looks neat. Finally a way to reach faculty easily" },
+      { name:"Sudha P", username:"@sudha_patel", text:"Lost my ID card again wish there was a digital ID option in the app" },
+      { name:"Yash Jain", username:"@yashjain_cse", text:"Completed the Smart Campus App prototype! Hope faculty likes the idea" },
+      { name:"Aditi Rao", username:"@aditir_", text:"Hostel Wi-Fi signal near Room 13C = zero. SOS!" },
+      { name:"Harsha V", username:"@harsha_vidya", text:"Internal marks posted early this time. Transparency appreciated!" },
+      { name:"Tanya Singh", username:"@tanya_writes", text:"Could workshop timings avoid lunchtime? Hard to stay awake" },
+      { name:"Lokesh Reddy", username:"@lokeshreddy", text:"The new Java course content feels outdated. Could we get some updated material?" },
+      { name:"Suma K", username:"@sumak_kr", text:"Glad to see greenery returning to Block-A garden maintenance team kudos!" },
+      { name:"Arjun B", username:"@arjunbytes", text:"Planning to start a cybersec club. Anyone interested DM me" },
+      { name:"Pooja Shetty", username:"@poojas", text:"Campus night lights near parking need repair - safety first!" },
+      { name:"Akhil T", username:"@akhilt_", text:"Can we have extended library hours during finals?" },
+      { name:"Meera Das", username:"@meeradas", text:"Our capstone AI project is officially live on GitHub!" },
+      { name:"Ritul S", username:"@ritul_s", text:"Seminar attendance system bugs again please fix before next week" },
+      { name:"Deepa K", username:"@deepak_maths", text:"Great session on data analytics today. Teachers really stepped up" },
+      { name:"Mohan Raj", username:"@mohan_rj", text:"Canteen samosas fell off today - literally. Quality check pls" },
+      { name:"Shruthi V", username:"@shruthi_vibe", text:"Can we get some bean bags or chill zones around Block-E?" },
+      { name:"Karthik V", username:"@karthikv", text:"Wi-Fi + rain = zero connectivity. Engineering irony" },
+      { name:"Rhea Thomas", username:"@rhea_thom", text:"Loved the peer mentoring program launch it's helping first years adjust" },
+      { name:"Devendra K", username:"@dev_k", text:"Our robotics project arm finally moved right this time! Small win" },
+      { name:"Aishwarya L", username:"@aishu_l", text:"Cafeteria playlist update suggestion - less EDM, pls" },
+      { name:"Suresh Babu", username:"@sureshb", text:"More charging sockets in classrooms would be awesome" },
+      { name:"Neha Kapoor", username:"@nehakap", text:"Loving how active faculty have become in responding to student concerns here" },
+      { name:"Aditya M", username:"@adityam_dev", text:"Hosting a coding jam tomorrow evening - join in, everyone!" },
+      { name:"Rehana Noor", username:"@rehana_n", text:"Why are attendance updates delayed on the portal again" },
+      { name:"Vikram Joshi", username:"@vikram_jo", text:"We built a drone that tracks litter - testing tomorrow" },
+      { name:"Sandhya R", username:"@sandhyar", text:"Can sports period exist after 5PM? Morning sessions are tough" },
+      { name:"Naveen Teja", username:"@naveentech", text:"Impressed by how clean the labs looked today. Big improvement" },
+      { name:"Ritu Sharma", username:"@ritusharma", text:"Faculty response to project proposals is so fast now - love the new system" },
+      { name:"Omkar K", username:"@omkar_k", text:"Our web dev team is stuck on backend bugs again need more lab hours!" },
+      { name:"Gayathri D", username:"@gayathrid", text:"The CS block AC stopped again - summer's going to be fun" },
+      { name:"Farhan Ali", username:"@f_ali_", text:"Appreciate the mental wellness session. Much needed" },
+      { name:"Ananya B", username:"@b_ananya", text:"Great seminar on entrepreneurship today! Feeling inspired" },
+      { name:"Joel Mathew", username:"@joel_m", text:"Anyone else facing glitchy logins since the system update?" },
+      { name:"Charvi S", username:"@charvis", text:"If only the exam timetable and event calendar didn't overlap" },
+      { name:"Deepak Reddy", username:"@deepakreddy", text:"Proud of our college app team - version 1.0 looks sleek" },
+      { name:"Snehal Joshi", username:"@snehalj_", text:"Suggestion: add anonymous feedback for canteen and hostels" },
+      { name:"Bhargav T", username:"@bhargavt", text:"Department fest this weekend - let's make it big!" },
+      { name:"Lavanya C", username:"@lavanyac", text:"Love how this app lets us share feedback directly. Real progress" }
+    ];
+
+    /* Faculty + Principal tweets with ticks */
+    const TWEETS_FACULTY = [
+      {
+        name: "Dr. Yenda Srinivasa Rao (Principal)",
+        username: "@principal_yendra",
+        text: "Proud to share that our college has achieved NAAC 'A+' accreditation. Thank you students and staff for your outstanding efforts and teamwork!",
+        tick: "gold",
+        role: "principal"
+      },
+      {
+        name: "Prof. Anita Sharma (HOD - Computer Science)",
+        username: "@hod_cse_anita",
+        text: "CSE final-year students: Project review round-2 begins next Monday. Please upload updated reports to the portal by Sunday 6 PM.",
+        tick: "blue",
+        role: "faculty"
+      },
+      {
+        name: "Dr. Kavitha Rao (Dean of Academics)",
+        username: "@dean_kavitha",
+        text: "All departments are requested to complete internal mark uploads by Wednesday. Results go live Thursday 10 AM on the student portal.",
+        tick: "blue",
+        role: "faculty"
+      },
+      {
+        name: "Prof. Suresh Nair (HOD - ECE)",
+        username: "@hod_ece_suresh",
+        text: "TechExpo 2025 is approaching fast! Please send final project titles and mentor approvals to the event committee before Dec 10.",
+        tick: "blue",
+        role: "faculty"
+      },
+      {
+        name: "Dr. Meenakshi Iyer (Principal's Office)",
+        username: "@office_meenakshi",
+        text: "Library hours extended till 9 PM during exam week (from Dec 16). Make the most of it and study smart",
+        tick: "blue",
+        role: "faculty"
+      },
+      {
+        name: "Prof. Arvind Rao (Training & Placement Officer)",
+        username: "@tpo_arvind",
+        text: "Infosys & TCS campus drives start Dec 12. Eligible students, register by Dec 9 through the T&P portal. Resume checks start tomorrow.",
+        tick: "blue",
+        role: "faculty"
+      },
+      {
+        name: "Dr. Latha Krishna (HOD - Mechanical)",
+        username: "@hod_mech_latha",
+        text: "Attention Mech students: Lab maintenance scheduled for tomorrow 2-4 PM. Please back up your CAD files before power shutdown.",
+        tick: "blue",
+        role: "faculty"
+      },
+      {
+        name: "Prof. Devika Menon (Faculty Advisor - III Year)",
+        username: "@advisor_devika",
+        text: "Reminder: PDP (Personality Development Program) session is mandatory for all 3rd-year students this Friday. Attendance will be recorded online.",
+        tick: "blue",
+        role: "faculty"
+      },
+      {
+        name: "Dr. Yenda Srinivasa Rao (Principal)",
+        username: "@principal_yendra",
+        text: "Important: The campus will remain closed on Dec 8 for maintenance. Regular classes resume Dec 9 as per schedule.",
+        tick: "gold",
+        role: "principal"
+      },
+      {
+        name: "Prof. Haritha N (Dean of Student Affairs)",
+        username: "@dean_haritha",
+        text: "Excited to launch Voices@Campus - our digital platform for student feedback, ideas, and initiatives Let's build a better college together!",
+        tick: "blue",
+        role: "faculty"
+      }
+    ];
+
+    // Notices for the connect feed
+    const NOTICES = [
+      "TechFest 2025 registration closes Dec 10. Don't miss out!",
+      "Internal Exams start from Dec 16. Please check the updated schedule on the portal.",
+      "Placement drive for Wipro and Cognizant on Dec 15. All eligible students must register by Dec 12.",
+      "College Annual Day celebrations planned for Jan 20. More details soon.",
+      "New library timings: Weekdays 8 AM - 9 PM, Weekends 9 AM - 6 PM.",
+      "Cyber Security awareness workshop on Dec 18. Limited seats available."
+    ];
+
+    function periodKey(day, periodIdx) {
+      return day + "-P" + periodIdx;
+    }
+
+    /* GLOBAL STATE */
+    const state = {
+      currentScreen: "role-select", // Start with role selection
+      loggedIn: false,
+      student: {
+        name: "",
+        email: "",
+        roll: "",
+        description: ""
+      },
+      profile: {
+        state: "",
+        district: "",
+        institution: "",
+        course: "",
+        year: "",
+        section: ""
+      },
+      feedback: {},
+      comments: {},
+      votes: {},
+      tweets: [],
+      tweetLikes: {},
+      tweetUserLiked: {},
+      tweetReplies: {},
+      tweetBookmarks: {},
+      tweetViews: {},
+      following: [],
+      followers: [],
+      userReplies: [],
+      dmConversations: {}, // { username: { name, username, messages: [] } }
+      currentDMUser: null,
+      
+      // Faculty state
+      userRole: null, // 'student' or 'faculty'
+      facultyLoggedIn: false,
+      faculty: {
+        name: "Mrs. K. Mohini Devi", // Default to a faculty member
+        email: "",
+        subject: "DBMS",
+        department: "CSE"
+      },
+      facultyTopics: {}, // { periodKey: "topic description" }
+      facultyUploadedResources: {}, // { periodKey: [{ type, title, url }] }
+      facultyReplies: {}, // { commentId: "reply text" }
+      facultyNotices: []
+    };
+
+    /* ---------- SCREEN MGMT ---------- */
+    function showScreen(screen) {
+      state.currentScreen = screen;
+      
+      // Hide all screens
+      document.getElementById("screen-role-select").style.display = "none";
+      document.getElementById("screen-faculty-password").style.display = "none";
+      document.getElementById("screen-faculty-login").style.display = "none";
+      document.getElementById("screen-branch-select").style.display = "none";
+      document.getElementById("screen-faculty-home").style.display = "none";
+      document.getElementById("screen-faculty-timetable").style.display = "none";
+      document.getElementById("screen-faculty-connect").style.display = "none";
+      document.getElementById("screen-login").style.display = "none";
+      document.getElementById("screen-profile").style.display = "none";
+      document.getElementById("screen-home").style.display = "none";
+      document.getElementById("screen-timetable").style.display = "none";
+      document.getElementById("screen-connect").style.display = "none";
+      
+      // Show requested screen
+      const el = document.getElementById("screen-" + screen);
+      if (el) el.style.display = "block";
+      
+      // Update role badge
+      const roleBadge = document.getElementById("roleBadge");
+      const roleText = document.getElementById("roleText");
+      if (state.userRole) {
+        roleBadge.style.display = "inline-flex";
+        roleText.textContent = state.userRole === 'faculty' ? 'Faculty' : 'Student';
+      } else {
+        roleBadge.style.display = "none";
+      }
+    }
+
+    /* ---------- INIT DROPDOWNS ---------- */
+    function initStateDropdown() {
+      const sel = document.getElementById("studentState");
+      STATES.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        sel.appendChild(opt);
+      });
+    }
+
+    function initDistrictDropdown() {
+      const sel = document.getElementById("studentDistrict");
+      AP_DISTRICTS.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        sel.appendChild(opt);
+      });
+    }
+
+    function initInstitutionDropdown() {
+      const sel = document.getElementById("institutionSelect");
+      INSTITUTIONS.forEach(i => {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = i;
+        sel.appendChild(opt);
+      });
+    }
+
+    function initCourseDropdown() {
+      const sel = document.getElementById("courseSelect");
+      SIVANI_COURSES.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+      });
+    }
+
+    /* ---------- AUTO-FOLLOW FACULTY ---------- */
+    function initAutoFollowFaculty() {
+      state.following = [];
+      TWEETS_FACULTY.forEach(f => {
+        state.following.push({
+          name: f.name,
+          username: f.username,
+          role: f.role,
+          tick: f.tick
+        });
+      });
+      state.followers = [
+        { name: "Campus Bot", username: "@campusbot", role: "bot" }
+      ];
+      for (let i = 0; i < Math.floor(Math.random() * 15) + 5; i++) {
+        const randomStudent = TWEETS_STUDENTS[Math.floor(Math.random() * TWEETS_STUDENTS.length)];
+        if (!state.followers.find(f => f.username === randomStudent.username)) {
+          state.followers.push({
+            name: randomStudent.name,
+            username: randomStudent.username,
+            role: "student"
+          });
+        }
+      }
+    }
+
+    /* ---------- REAL TIME FEEDBACK RULE ---------- */
+    function canOpenFeedback(day, periodIdx) {
+      const now = new Date();
+      const dayIndexMap = {
+        Monday: 1,
+        Tuesday: 2,
+        Wednesday: 3,
+        Thursday: 4,
+        Friday: 5,
+        Saturday: 6
+      };
+      const todayIndex = now.getDay();
+      const period = PERIODS.find(p => p.idx === periodIdx);
+      if (!period) return false;
+
+      const [endHourStr, endMinStr] = period.end.split(":");
+      const endHour = parseInt(endHourStr, 10);
+      const endMin = parseInt(endMinStr, 10);
+
+      const dayIdxForTimetable = dayIndexMap[day];
+      if (!dayIdxForTimetable) return false;
+
+      // Past days in the current week - ALL classes are accessible
+      if (dayIdxForTimetable < todayIndex) {
+        return true;
+      }
+      
+      // Today - only classes where the period has ended
+      if (dayIdxForTimetable === todayIndex) {
+        const periodEndTime = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate(),
+          endHour,
+          endMin,
+          0
+        );
+        return now.getTime() > periodEndTime.getTime();
+      }
+      
+      // Future days - NOT accessible
+      return false;
+    }
+
+    /* ---------- TIMETABLE RENDER ---------- */
+    function renderTimetable() {
+      const tbody = document.getElementById("timetableBody");
+      tbody.innerHTML = "";
+
+      Object.keys(TIMETABLE).forEach(day => {
+        const row = document.createElement("tr");
+        const th = document.createElement("th");
+        th.textContent = day;
+        row.appendChild(th);
+
+        TIMETABLE[day].forEach((subject, idx) => {
+          const periodIdx = idx + 1;
+          const td = document.createElement("td");
+          if (!subject) {
+            td.textContent = "";
+            row.appendChild(td);
+            return;
+          }
+          td.classList.add("cell-clickable");
+
+          const key = periodKey(day, periodIdx);
+
+          const subjectDiv = document.createElement("div");
+          subjectDiv.className = "subject-name";
+          subjectDiv.textContent = subject;
+          td.appendChild(subjectDiv);
+
+          const pollSpan = document.createElement("div");
+          pollSpan.className = "poll-badge";
+          pollSpan.id = "poll-" + key;
+          pollSpan.textContent = "";
+          td.appendChild(pollSpan);
+
+          td.dataset.day = day;
+          td.dataset.period = periodIdx.toString();
+          td.dataset.subject = subject;
+
+          td.addEventListener("click", () => {
+            if (!canOpenFeedback(day, periodIdx)) {
+              alert(
+                "You can only review a class after its period time is completed, and only for completed classes of today / recent hours."
+              );
+              return;
+            }
+            openFeedbackOverlay(day, periodIdx, subject);
+          });
+
+          row.appendChild(td);
+        });
+
+        tbody.appendChild(row);
+      });
+
+      updatePollBadges();
+    }
+
+    function renderFacultyMap() {
+      const container = document.getElementById("facultyMap");
+      container.innerHTML = "";
+      Object.entries(FACULTY_MAP).forEach(([code, name]) => {
+        const div = document.createElement("div");
+        div.className = "faculty-item";
+        const c = document.createElement("span");
+        c.className = "code";
+        c.textContent = code;
+        const n = document.createElement("span");
+        n.className = "name";
+        n.textContent = name;
+        div.appendChild(c);
+        div.appendChild(n);
+        container.appendChild(div);
+      });
+    }
+
+    /* ---------- FEEDBACK OVERLAY ---------- */
+    let currentOverlayKey = null;
+    let currentOverlaySubject = null;
+
+    function initialsFromName(name) {
+      if (!name) return "?";
+      const parts = name.split(" ");
+      const first = (parts[0] || "").charAt(0);
+      const second = (parts[1] || "").charAt(0);
+      return (first + second).toUpperCase();
+    }
+
+    /* New function to render resources for a subject */
+    function renderResourcesForSubject(subject) {
+      const container = document.getElementById("resourcesList");
+      container.innerHTML = "";
+      
+      const resources = SUBJECT_RESOURCES[subject] || [];
+      
+      if (resources.length === 0) {
+        container.innerHTML = '<div class="no-resources">No resources uploaded by faculty yet for this subject.</div>';
+        return;
+      }
+      
+      resources.forEach(resource => {
+        const item = document.createElement("div");
+        item.className = "resource-item";
+        
+        let iconClass = "link";
+        let iconSymbol = "🔗";
+        
+        if (resource.type === "pdf") {
+          iconClass = "pdf";
+          iconSymbol = "📄";
+        } else if (resource.type === "youtube") {
+          iconClass = "youtube";
+          iconSymbol = "▶️";
+        }
+        
+        item.innerHTML = `
+          <a href="${resource.url}" target="_blank" rel="noopener noreferrer">
+            <div class="resource-icon-box ${iconClass}">${iconSymbol}</div>
+            <div class="resource-info">
+              <div class="resource-title">${resource.title}</div>
+              <div class="resource-meta">By ${resource.uploadedBy} • ${resource.date}</div>
+            </div>
+            <span class="resource-badge">${resource.type.toUpperCase()}</span>
+          </a>
+        `;
+        
+        container.appendChild(item);
+      });
+    }
+
+    function openFeedbackOverlay(day, periodIdx, subject) {
+      const key = periodKey(day, periodIdx);
+      currentOverlayKey = key;
+      currentOverlaySubject = subject;
+
+      document.getElementById("overlayTitle").textContent =
+        subject + " – Period " + periodIdx;
+      document.getElementById("overlaySubtitle").textContent =
+        day + " – Period " + periodIdx + " – " + subject;
+
+      const facultyName = FACULTY_MAP[subject] || "Faculty (subject: " + subject + ")";
+      document.getElementById("overlayFacultyName").textContent = facultyName;
+      document.getElementById("overlayFacultySubject").textContent = subject;
+      document.getElementById("overlayTopicText").textContent =
+        "Topic for this class can be updated by faculty in the backend for subject " +
+        subject +
+        " – Period " +
+        periodIdx +
+        ", " +
+        day +
+        ".";
+
+      const avatar = document.getElementById("overlayAvatar");
+      avatar.innerHTML = "";
+      const initialsSpan = document.createElement("span");
+      initialsSpan.className = "initials";
+      initialsSpan.textContent = initialsFromName(facultyName);
+      avatar.appendChild(initialsSpan);
+
+      const vote = state.votes[key] || { likes: 0, dislikes: 0, userChoice: null };
+      state.votes[key] = vote;
+      document.getElementById("commentInput").value = "";
+      renderCommentsForKey(key);
+      updatePollUI(key);
+      
+      renderResourcesForSubject(subject);
+      
+      document.getElementById("overlayFeedback").classList.add("active");
+    }
+
+    function closeFeedbackOverlay() {
+      document.getElementById("overlayFeedback").classList.remove("active");
+      currentOverlayKey = null;
+      currentOverlaySubject = null;
+    }
+
+    function updatePollUI(key) {
+      const vote = state.votes[key] || { likes: 0, dislikes: 0, userChoice: null };
+      const likes = vote.likes || 0;
+      const dislikes = vote.dislikes || 0;
+      const total = likes + dislikes;
+
+      let percentLike = 0;
+      let percentDislike = 0;
+      if (total > 0) {
+        percentLike = Math.round((likes / total) * 100);
+        percentDislike = 100 - percentLike;
+      }
+
+      document.getElementById("pollBarLike").style.width = percentLike + "%";
+      document.getElementById("pollBarDislike").style.width = percentDislike + "%";
+
+      const summary = document.getElementById("overlayPollSummary");
+      if (total === 0) {
+        summary.textContent = "Poll: Be the first to vote about how this class was.";
+      } else {
+        summary.textContent =
+          "Poll results: " +
+          percentLike +
+          "% liked (" +
+          likes +
+          " votes), " +
+          percentDislike +
+          "% disliked (" +
+          dislikes +
+          " votes).";
+      }
+
+      const btnLike = document.getElementById("btnLike");
+      const btnDislike = document.getElementById("btnDislike");
+      btnLike.classList.remove("active-like");
+      btnDislike.classList.remove("active-dislike");
+      if (vote.userChoice === "like") {
+        btnLike.classList.add("active-like");
+      } else if (vote.userChoice === "dislike") {
+        btnDislike.classList.add("active-dislike");
+      }
+
+      if (currentOverlaySubject && currentOverlayKey === key) {
+        const pollBadge = document.getElementById("poll-" + key);
+        if (pollBadge) {
+          pollBadge.textContent = total === 0 ? "" : percentLike + "% positive";
+        }
+      }
+    }
+
+    function updatePollBadges() {
+      Object.keys(state.votes).forEach(key => {
+        const vote = state.votes[key];
+        const likes = vote.likes || 0;
+        const dislikes = vote.dislikes || 0;
+        const total = likes + dislikes;
+        let percentLike = 0;
+        if (total > 0) {
+          percentLike = Math.round((likes / total) * 100);
+        }
+        const badge = document.getElementById("poll-" + key);
+        if (badge) {
+          badge.textContent = total === 0 ? "" : percentLike + "% positive";
+        }
+      });
+    }
+
+    function handleVote(choice) {
+      if (!currentOverlayKey) return;
+      const key = currentOverlayKey;
+      const vote = state.votes[key] || { likes: 0, dislikes: 0, userChoice: null };
+      let { likes, dislikes, userChoice } = vote;
+
+      if (userChoice === choice) {
+        if (choice === "like") likes = Math.max(0, likes - 1);
+        if (choice === "dislike") dislikes = Math.max(0, dislikes - 1);
+        userChoice = null;
+      } else if (choice === "like") {
+        likes += 1;
+        if (userChoice === "dislike") {
+          dislikes = Math.max(0, dislikes - 1);
+        }
+        userChoice = "like";
+      } else if (choice === "dislike") {
+        dislikes += 1;
+        if (userChoice === "like") {
+          likes = Math.max(0, likes - 1);
+        }
+        userChoice = "dislike";
+      }
+
+      state.votes[key] = { likes, dislikes, userChoice };
+      updatePollUI(key);
+    }
+
+    function renderCommentsForKey(key) {
+      const list = document.getElementById("commentsList");
+      list.innerHTML = "";
+      const comments = state.comments[key] || [];
+      comments.forEach(c => {
+        const item = document.createElement("div");
+        item.className = "comment-item";
+
+        const avatar = document.createElement("div");
+        avatar.className = "comment-avatar";
+        avatar.textContent = initialsFromName(c.name || "S");
+        item.appendChild(avatar);
+
+        const body = document.createElement("div");
+        body.className = "comment-body";
+
+        const header = document.createElement("div");
+        header.className = "comment-header";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "comment-name";
+        nameSpan.textContent = (c.name || "Student") + " (Student)";
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "comment-meta";
+        metaSpan.textContent = c.time || "Just now";
+
+        header.appendChild(nameSpan);
+        header.appendChild(metaSpan);
+
+        const text = document.createElement("div");
+        text.className = "comment-text";
+        text.textContent = c.text;
+
+        body.appendChild(header);
+        body.appendChild(text);
+        item.appendChild(body);
+        list.appendChild(item);
+      });
+    }
+
+    function handleSendComment() {
+      if (!currentOverlayKey) return;
+      const key = currentOverlayKey;
+      const input = document.getElementById("commentInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const comments = state.comments[key] || [];
+      const name = state.student.name || "Student";
+      const now = new Date();
+      const timeString =
+        now.getHours().toString().padStart(2, "0") +
+        ":" +
+        now.getMinutes().toString().padStart(2, "0");
+      comments.unshift({ name, text, time: timeString });
+      state.comments[key] = comments;
+      input.value = "";
+      renderCommentsForKey(key);
+    }
+
+    /* ---------- CONNECT FEED LOGIC ---------- */
+    function shuffleArray(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function generateRandomViews() {
+      return Math.floor(Math.random() * 5000) + 100;
+    }
+
+    function buildInitialTweets() {
+      state.tweets = [];
+      let idCounter = 1;
+      TWEETS_FACULTY.forEach(t => {
+        const id = "T" + idCounter++;
+        state.tweets.push({
+          id,
+          name: t.name,
+          username: t.username,
+          text: t.text,
+          tick: t.tick || "",
+          role: t.role || "faculty",
+          source: "faculty"
+        });
+        state.tweetViews[id] = generateRandomViews();
+      });
+
+      shuffleArray(TWEETS_STUDENTS).forEach(t => {
+        const id = "T" + idCounter++;
+        state.tweets.push({
+          id,
+          name: t.name,
+          username: t.username,
+          text: t.text,
+          tick: "",
+          role: "student",
+          source: "student"
+        });
+        state.tweetViews[id] = generateRandomViews();
+      });
+    }
+
+    function renderNotices() {
+      const container = document.getElementById("noticesList");
+      container.innerHTML = "";
+      const notices = TWEETS_FACULTY.slice(0, 6);
+      notices.forEach(n => {
+        const div = document.createElement("div");
+        div.className = "notice-item";
+        const title = document.createElement("div");
+        title.className = "notice-title";
+        title.textContent = n.name;
+        const meta = document.createElement("div");
+        meta.className = "notice-meta";
+        meta.textContent = n.text;
+        div.appendChild(title);
+        div.appendChild(meta);
+        container.appendChild(div);
+      });
+    }
+
+    function formatViews(views) {
+      if (views >= 1000) {
+        return (views / 1000).toFixed(1) + "K";
+      }
+      return views.toString();
+    }
+
+    function renderConnectFeed() {
+      const container = document.getElementById("connectFeed");
+      container.innerHTML = "";
+
+      const facultyFirst = state.tweets.filter(
+        t => t.role === "principal" || t.role === "faculty"
+      );
+      const others = state.tweets.filter(
+        t => t.role !== "principal" && t.role !== "faculty"
+      );
+      const ordered = facultyFirst.concat(others);
+
+      ordered.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "tweet";
+
+        const avatar = document.createElement("div");
+        avatar.className = "tweet-avatar";
+        avatar.textContent = initialsFromName(t.name);
+        div.appendChild(avatar);
+
+        const main = document.createElement("div");
+        main.className = "tweet-main";
+
+        const header = document.createElement("div");
+        header.className = "tweet-header";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "tweet-name";
+        nameSpan.textContent = t.name;
+        nameSpan.style.cursor = "pointer";
+        nameSpan.addEventListener("click", () => {
+          openProfileModal(t);
+        });
+
+        const userSpan = document.createElement("span");
+        userSpan.className = "tweet-username";
+        userSpan.textContent = t.username;
+
+        header.appendChild(nameSpan);
+
+        if (t.tick === "blue") {
+          const tick = document.createElement("span");
+          tick.className = "tick-blue";
+          tick.textContent = "✓";
+          header.appendChild(tick);
+        } else if (t.tick === "gold") {
+          const tick = document.createElement("span");
+          tick.className = "tick-gold";
+          tick.textContent = "★";
+          header.appendChild(tick);
+        }
+
+        header.appendChild(userSpan);
+
+        const textDiv = document.createElement("div");
+        textDiv.className = "tweet-text";
+        textDiv.textContent = t.text;
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "tweet-meta-row";
+
+        const posted = document.createElement("span");
+        posted.textContent = "Posted just now (demo)";
+
+        const viewCount = document.createElement("span");
+        viewCount.className = "view-count";
+        const views = state.tweetViews[t.id] || generateRandomViews();
+        viewCount.innerHTML = formatViews(views) + " views";
+
+        const actions = document.createElement("div");
+        actions.className = "tweet-actions";
+
+        const likeBtn = document.createElement("div");
+        likeBtn.className = "tweet-action-btn";
+        const likeIcon = document.createElement("span");
+        likeIcon.textContent = "♥";
+        const likeCount = document.createElement("span");
+        likeCount.className = "count";
+        const currentLikes = state.tweetLikes[t.id] || 0;
+        likeCount.textContent = currentLikes.toString();
+        if (state.tweetUserLiked[t.id]) {
+          likeBtn.classList.add("tweet-liked");
+        }
+        likeBtn.appendChild(likeIcon);
+        likeBtn.appendChild(likeCount);
+        likeBtn.addEventListener("click", () => {
+          const already = !!state.tweetUserLiked[t.id];
+          if (already) {
+            state.tweetUserLiked[t.id] = false;
+            state.tweetLikes[t.id] = Math.max(0, (state.tweetLikes[t.id] || 1) - 1);
+          } else {
+            state.tweetUserLiked[t.id] = true;
+            state.tweetLikes[t.id] = (state.tweetLikes[t.id] || 0) + 1;
+          }
+          renderConnectFeed();
+        });
+
+        const replyBtn = document.createElement("div");
+        replyBtn.className = "tweet-action-btn";
+        const replyIcon = document.createElement("span");
+        replyIcon.textContent = "↩";
+        const replyText = document.createElement("span");
+        replyText.textContent = "Reply";
+        replyBtn.appendChild(replyIcon);
+        replyBtn.appendChild(replyText);
+        replyBtn.addEventListener("click", () => {
+          openReplyPopup(t);
+        });
+        
+        actions.appendChild(likeBtn);
+        actions.appendChild(replyBtn);
+        
+        const dmBtn = document.createElement("div");
+        dmBtn.className = "tweet-action-btn";
+        const dmIcon = document.createElement("span");
+        dmIcon.textContent = "💬";
+        const dmText = document.createElement("span");
+        dmText.textContent = "DM";
+        dmBtn.appendChild(dmIcon);
+        dmBtn.appendChild(dmText);
+        dmBtn.addEventListener("click", () => {
+          openDMChat({ name: t.name, username: t.username });
+        });
+        actions.appendChild(dmBtn);
+
+        const bookmarkBtn = document.createElement("div");
+        bookmarkBtn.className = "tweet-action-btn";
+        const bookmarkIcon = document.createElement("span");
+        bookmarkIcon.textContent = "🔖";
+        if (state.tweetBookmarks[t.id]) {
+          bookmarkBtn.classList.add("tweet-bookmarked");
+        }
+        bookmarkBtn.appendChild(bookmarkIcon);
+        bookmarkBtn.addEventListener("click", () => {
+          if (state.tweetBookmarks[t.id]) {
+            delete state.tweetBookmarks[t.id];
+          } else {
+            state.tweetBookmarks[t.id] = true;
+          }
+          renderConnectFeed();
+        });
+
+        actions.appendChild(bookmarkBtn);
+
+        metaRow.appendChild(posted);
+        metaRow.appendChild(viewCount);
+        metaRow.appendChild(actions);
+
+        main.appendChild(header);
+        main.appendChild(textDiv);
+        main.appendChild(metaRow);
+
+        div.appendChild(main);
+        container.appendChild(div);
+      });
+    }
+
+    /* ---------- TWEET COMPOSER ---------- */
+    function setupTweetComposer() {
+      const input = document.getElementById("tweetInput");
+      const button = document.getElementById("btnPostTweet");
+      input.addEventListener("input", () => {
+        button.disabled = input.value.trim().length === 0;
+      });
+      button.addEventListener("click", () => {
+        const text = input.value.trim();
+        if (!text) return;
+        const name = state.student.name || "Student";
+        const unameBase = name.toLowerCase().replace(/[^a-z0-9]/g, "") || "student";
+        const tweetId = "U" + (state.tweets.length + 1);
+        const tweet = {
+          id: tweetId,
+          name,
+          username: "@" + unameBase,
+          text,
+          tick: "",
+          role: "student",
+          source: "user"
+        };
+        state.tweets.push(tweet);
+        state.tweetViews[tweetId] = Math.floor(Math.random() * 100) + 10;
+        input.value = "";
+        button.disabled = true;
+        renderConnectFeed();
+      });
+    }
+
+    /* ---------- REPLY POPUP ---------- */
+    let replyTarget = null;
+    function openReplyPopup(tweet) {
+      replyTarget = tweet;
+      document.getElementById("replyPopupMeta").textContent =
+        "Replying to " + tweet.name + " (" + tweet.username + ")";
+      document.getElementById("replyInput").value = "";
+      document.getElementById("replyPopup").classList.add("active");
+    }
+    function closeReplyPopup() {
+      replyTarget = null;
+      document.getElementById("replyPopup").classList.remove("active");
+    }
+
+    function setupReplyPopup() {
+      document.getElementById("btnCloseReply").addEventListener("click", closeReplyPopup);
+      document.getElementById("btnCancelReply").addEventListener("click", closeReplyPopup);
+      document.getElementById("btnSendReply").addEventListener("click", () => {
+        const text = document.getElementById("replyInput").value.trim();
+        if (!replyTarget || !text) {
+          closeReplyPopup();
+          return;
+        }
+        const name = state.student.name || "Student";
+        if (!state.tweetReplies[replyTarget.id]) {
+          state.tweetReplies[replyTarget.id] = [];
+        }
+        const replyData = {
+          name,
+          text,
+          time: new Date().toISOString(),
+          targetTweet: replyTarget
+        };
+        state.tweetReplies[replyTarget.id].push(replyData);
+        state.userReplies.push(replyData);
+        alert("Reply added successfully!");
+        closeReplyPopup();
+      });
+    }
+
+    /* ---------- PROFILE MODAL ---------- */
+    let currentProfileTab = "tweets";
+    let viewingProfile = null;
+
+    function openProfileModal(user) {
+      viewingProfile = user || {
+        name: state.student.name || "Student",
+        username: "@" + (state.student.name || "student").toLowerCase().replace(/[^a-z0-9]/g, ""),
+        isCurrentUser: true
+      };
+      
+      const isCurrentUser = !user || user.source === "user" || 
+        (user.name === state.student.name);
+      
+      document.getElementById("profileModalTitle").textContent = 
+        isCurrentUser ? "Your Profile" : viewingProfile.name + "'s Profile";
+      document.getElementById("profileAvatar").textContent = 
+        initialsFromName(viewingProfile.name);
+      document.getElementById("profileName").textContent = viewingProfile.name;
+      document.getElementById("profileUsername").textContent = viewingProfile.username;
+      
+      const description = isCurrentUser ? 
+        (state.student.description || "No description set") : 
+        "Student at Sri Sivani College of Engineering";
+      document.getElementById("profileDescription").textContent = description;
+      
+      document.getElementById("profileFollowing").textContent = state.following.length;
+      document.getElementById("profileFollowers").textContent = state.followers.length;
+      
+      document.querySelectorAll(".profile-tab").forEach(tab => {
+        tab.style.display = isCurrentUser ? "block" : "none";
+      });
+      if (!isCurrentUser) {
+        document.querySelector(".profile-tab[data-tab='tweets']").style.display = "block";
+      }
+      
+      currentProfileTab = "tweets";
+      document.querySelectorAll(".profile-tab").forEach(t => t.classList.remove("active"));
+      document.querySelector(".profile-tab[data-tab='tweets']").classList.add("active");
+      
+      renderProfileTabContent(isCurrentUser);
+      document.getElementById("profileModal").classList.add("active");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.remove("active");
+      viewingProfile = null;
+    }
+
+    function renderProfileTabContent(isCurrentUser = true) {
+      const container = document.getElementById("profileTabContent");
+      container.innerHTML = "";
+
+      if (currentProfileTab === "tweets") {
+        let userTweets;
+        if (isCurrentUser) {
+          userTweets = state.tweets.filter(t => t.source === "user");
+        } else {
+          userTweets = state.tweets.filter(t => 
+            t.username === viewingProfile.username || 
+            t.name === viewingProfile.name
+          );
+        }
+        
+        if (userTweets.length === 0) {
+          container.innerHTML = '<div class="empty-state">No tweets yet</div>';
+        } else {
+          userTweets.forEach(t => {
+            container.appendChild(createMiniTweet(t));
+          });
+        }
+      } else if (currentProfileTab === "replies") {
+        if (state.userReplies.length === 0) {
+          container.innerHTML = '<div class="empty-state">No replies yet</div>';
+        } else {
+          state.userReplies.forEach(r => {
+            const div = document.createElement("div");
+            div.className = "tweet";
+            div.innerHTML = `
+              <div class="tweet-main">
+                <div class="tweet-header">
+                  <span class="tweet-name">${r.name}</span>
+                  <span class="tweet-username">replied to ${r.targetTweet.name}</span>
+                </div>
+                <div class="tweet-text">${r.text}</div>
+                <div class="tweet-meta-row">
+                  <span style="font-size:10px;color:var(--muted);">Original: "${r.targetTweet.text.substring(0, 50)}..."</span>
+                </div>
+              </div>
+            `;
+            container.appendChild(div);
+          });
+        }
+      } else if (currentProfileTab === "likes") {
+        const likedTweetIds = Object.keys(state.tweetUserLiked).filter(id => state.tweetUserLiked[id]);
+        const likedTweets = state.tweets.filter(t => likedTweetIds.includes(t.id));
+        
+        if (likedTweets.length === 0) {
+          container.innerHTML = '<div class="empty-state">No liked tweets yet</div>';
+        } else {
+          likedTweets.forEach(t => {
+            container.appendChild(createMiniTweet(t));
+          });
+        }
+      } else if (currentProfileTab === "bookmarks") {
+        const bookmarkedIds = Object.keys(state.tweetBookmarks).filter(id => state.tweetBookmarks[id]);
+        const bookmarkedTweets = state.tweets.filter(t => bookmarkedIds.includes(t.id));
+        
+        if (bookmarkedTweets.length === 0) {
+          container.innerHTML = '<div class="empty-state">No bookmarked tweets yet</div>';
+        } else {
+          bookmarkedTweets.forEach(t => {
+            container.appendChild(createMiniTweet(t));
+          });
+        }
+      }
+    }
+
+    function createMiniTweet(t) {
+      const div = document.createElement("div");
+      div.className = "tweet";
+      const views = state.tweetViews[t.id] || 0;
+      const likes = state.tweetLikes[t.id] || 0;
+      
+      let tickHtml = "";
+      if (t.tick === "blue") tickHtml = '<span class="tick-blue">✓</span>';
+      if (t.tick === "gold") tickHtml = '<span class="tick-gold">★</span>';
+      
+      div.innerHTML = `
+        <div class="tweet-avatar">${initialsFromName(t.name)}</div>
+        <div class="tweet-main">
+          <div class="tweet-header">
+            <span class="tweet-name">${t.name}</span>
+            ${tickHtml}
+            <span class="tweet-username">${t.username}</span>
+          </div>
+          <div class="tweet-text">${t.text}</div>
+          <div class="tweet-meta-row">
+            <span class="view-count">${formatViews(views)} views</span>
+            <span>${likes} likes</span>
+          </div>
+        </div>
+      `;
+      return div;
+    }
+
+    function setupProfileModal() {
+      document.getElementById("btnCloseProfile").addEventListener("click", closeProfileModal);
+      document.getElementById("profileModal").addEventListener("click", e => {
+        if (e.target.id === "profileModal") {
+          closeProfileModal();
+        }
+      });
+      
+      document.querySelectorAll(".profile-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".profile-tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          currentProfileTab = tab.dataset.tab;
+          renderProfileTabContent(true);
+        });
+      });
+      
+      document.getElementById("btnViewProfile").addEventListener("click", () => {
+        openProfileModal(null);
+      });
+      
+      document.getElementById("openProfileBtn").addEventListener("click", () => {
+        openProfileModal(null);
+      });
+    }
+
+    /* ---------- DM FUNCTIONALITY ---------- */
+    
+    function openDMChat(user) {
+      state.currentDMUser = user;
+      
+      // Initialize conversation if it doesn't exist
+      if (!state.dmConversations[user.username]) {
+        state.dmConversations[user.username] = {
+          name: user.name,
+          username: user.username,
+          messages: []
+        };
+      }
+      
+      document.getElementById("dmChatAvatar").textContent = initialsFromName(user.name);
+      document.getElementById("dmChatName").textContent = user.name;
+      
+      renderDMMessages();
+      document.getElementById("dmChatModal").classList.add("active");
+      document.getElementById("dmChatInput").focus();
+    }
+
+    function closeDMChat() {
+      document.getElementById("dmChatModal").classList.remove("active");
+      state.currentDMUser = null;
+      document.getElementById("dmChatInput").value = "";
+    }
+
+    function renderDMMessages() {
+      const chatBody = document.getElementById("dmChatBody");
+      chatBody.innerHTML = "";
+      
+      if (!state.currentDMUser) return;
+      
+      const conversation = state.dmConversations[state.currentDMUser.username];
+      if (!conversation || conversation.messages.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "empty-dm-state";
+        emptyState.textContent = "No messages yet. Start the conversation!";
+        chatBody.appendChild(emptyState);
+        return;
+      }
+      
+      conversation.messages.forEach(msg => {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = `dm-message ${msg.sent ? "sent" : "received"}`;
+        
+        const bubble = document.createElement("div");
+        bubble.className = "dm-message-bubble";
+        
+        const text = document.createElement("div");
+        text.textContent = msg.text;
+        
+        const meta = document.createElement("div");
+        meta.className = "dm-message-meta";
+        
+        const time = document.createElement("span");
+        time.textContent = msg.time;
+        meta.appendChild(time);
+        
+        // Add status ticks for sent messages
+        if (msg.sent) {
+          const tick = document.createElement("span");
+          tick.className = "dm-message-tick";
+          
+          // Random tick status
+          if (msg.status === "read") {
+            tick.innerHTML = "✓✓";
+            tick.classList.add("dm-tick-blue");
+          } else if (msg.status === "delivered") {
+            tick.innerHTML = "✓✓";
+            tick.classList.add("dm-tick-double");
+          } else {
+            tick.innerHTML = "✓";
+            tick.classList.add("dm-tick-single");
+          }
+          
+          meta.appendChild(tick);
+        }
+        
+        bubble.appendChild(text);
+        bubble.appendChild(meta);
+        messageDiv.appendChild(bubble);
+        chatBody.appendChild(messageDiv);
+      });
+      
+      // Scroll to bottom
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function sendDMMessage() {
+      const input = document.getElementById("dmChatInput");
+      const text = input.value.trim();
+      
+      if (!text || !state.currentDMUser) return;
+      
+      const now = new Date();
+      const time = now.getHours().toString().padStart(2, "0") + ":" + 
+                   now.getMinutes().toString().padStart(2, "0");
+      
+      // Random status for message
+      const statuses = ["sent", "delivered", "read"];
+      const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+      
+      const message = {
+        text: text,
+        time: time,
+        sent: true,
+        status: randomStatus
+      };
+      
+      // Add message to conversation
+      state.dmConversations[state.currentDMUser.username].messages.push(message);
+      
+      // Clear input
+      input.value = "";
+      
+      // Show sent toast
+      const toast = document.getElementById("dmSentToast");
+      toast.classList.add("active");
+      setTimeout(() => {
+        toast.classList.remove("active");
+      }, 2000);
+      
+      // Re-render messages
+      renderDMMessages();
+    }
+
+    function openDMList() {
+      renderDMList();
+      document.getElementById("dmListModal").classList.add("active");
+    }
+
+    function closeDMList() {
+      document.getElementById("dmListModal").classList.remove("active");
+    }
+
+    function renderDMList() {
+      const listBody = document.getElementById("dmListBody");
+      listBody.innerHTML = "";
+      
+      const conversations = Object.values(state.dmConversations);
+      
+      if (conversations.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "empty-dm-state";
+        emptyState.textContent = "No conversations yet. Click DM on any tweet to start chatting!";
+        listBody.appendChild(emptyState);
+        return;
+      }
+      
+      conversations.forEach(convo => {
+        const item = document.createElement("div");
+        item.className = "dm-list-item";
+        
+        const avatar = document.createElement("div");
+        avatar.className = "dm-list-item-avatar";
+        avatar.textContent = initialsFromName(convo.name);
+        
+        const info = document.createElement("div");
+        info.className = "dm-list-item-info";
+        
+        const name = document.createElement("div");
+        name.className = "dm-list-item-name";
+        name.textContent = convo.name;
+        
+        const preview = document.createElement("div");
+        preview.className = "dm-list-item-preview";
+        if (convo.messages.length > 0) {
+          const lastMsg = convo.messages[convo.messages.length - 1];
+          preview.textContent = lastMsg.text;
+        } else {
+          preview.textContent = "No messages yet";
+        }
+        
+        info.appendChild(name);
+        info.appendChild(preview);
+        
+        const time = document.createElement("div");
+        time.className = "dm-list-item-time";
+        if (convo.messages.length > 0) {
+          const lastMsg = convo.messages[convo.messages.length - 1];
+          time.textContent = lastMsg.time;
+        }
+        
+        item.appendChild(avatar);
+        item.appendChild(info);
+        item.appendChild(time);
+        
+        item.addEventListener("click", () => {
+          closeDMList();
+          openDMChat({ name: convo.name, username: convo.username });
+        });
+        
+        listBody.appendChild(item);
+      });
+    }
+
+    function setupDMSystem() {
+      // Close DM chat modal
+      document.getElementById("btnCloseDMChat").addEventListener("click", closeDMChat);
+      document.getElementById("dmChatModal").addEventListener("click", e => {
+        if (e.target.id === "dmChatModal") {
+          closeDMChat();
+        }
+      });
+      
+      // Close DM list modal
+      document.getElementById("btnCloseDMList").addEventListener("click", closeDMList);
+      document.getElementById("dmListModal").addEventListener("click", e => {
+        if (e.target.id === "dmListModal") {
+          closeDMList();
+        }
+      });
+      
+      // Open DM list from sidebar button
+      document.getElementById("btnOpenDMList").addEventListener("click", openDMList);
+      
+      // Send message on button click
+      document.getElementById("btnSendDM").addEventListener("click", sendDMMessage);
+      
+      // Send message on Enter key (Shift+Enter for new line)
+      document.getElementById("dmChatInput").addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendDMMessage();
+        }
+      });
+      
+      // Auto-resize textarea
+      document.getElementById("dmChatInput").addEventListener("input", e => {
+        e.target.style.height = "auto";
+        e.target.style.height = Math.min(e.target.scrollHeight, 100) + "px";
+      });
+    }
+
+    /* ---------- ACCOUNT INFO ---------- */
+    function updateAccountUI() {
+      const name = state.student.name || "Student";
+      document.getElementById("accountName").textContent = name;
+      const uname = "@" + (name.toLowerCase().replace(/[^a-z0-9]/g, "") || "student");
+      document.getElementById("accountUsername").textContent = uname;
+      document.getElementById("accountRoll").textContent =
+        state.student.roll || "Not set";
+      document.getElementById("accountDescription").value =
+        state.student.description || "";
+      document.getElementById("accountAvatar").textContent = initialsFromName(name);
+      document.getElementById("userTag").textContent =
+        "Logged in as " + name + " – CSE A – II year";
+      
+      document.getElementById("sidebarFollowing").textContent = state.following.length;
+      document.getElementById("sidebarFollowers").textContent = state.followers.length;
+    }
+
+    /* ---------- EVENTS ---------- */
+    document.getElementById("btnLogin").addEventListener("click", () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pwd = document.getElementById("loginPassword").value.trim();
+      const info = document.getElementById("loginInfo");
+      if (!email || !email.includes("@")) {
+        info.textContent = "Enter a valid email to continue.";
+        info.className = "inline-message inline-error";
+        return;
+      }
+      if (!pwd) {
+        info.textContent = "Enter your password.";
+        info.className = "inline-message inline-error";
+        return;
+      }
+      state.loggedIn = true;
+      state.student.email = email;
+      info.textContent = "";
+      showScreen("profile");
+    });
+
+    document.getElementById("btnGoogle").addEventListener("click", () => {
+      const info = document.getElementById("loginInfo");
+      info.textContent =
+        "Google sign-in is mocked here. Assume user authenticated with Google.";
+      info.className = "inline-message inline-info";
+      state.loggedIn = true;
+      state.student.email = "google.user@example.com";
+      setTimeout(() => showScreen("profile"), 500);
+    });
+
+    document.getElementById("linkForgot").addEventListener("click", () => {
+      alert(
+        "Forgot password flow is available on the separate Forgot Password page (not included here)."
+      );
+    });
+
+    document.getElementById("linkHelp").addEventListener("click", () => {
+      alert(
+        "Help / Contact: Please reach examcell@srisivani.com or principal@srisivani.com as per college contact details."
+      );
+    });
+
+    document.getElementById("studentState").addEventListener("change", e => {
+      const val = e.target.value;
+      state.profile.state = val;
+      const msg = document.getElementById("stateMessage");
+      const districtSelect = document.getElementById("studentDistrict");
+      const districtMsg = document.getElementById("districtMessage");
+      const institutionSelect = document.getElementById("institutionSelect");
+      const institutionMsg = document.getElementById("institutionMessage");
+      const courseSelect = document.getElementById("courseSelect");
+      const courseMsg = document.getElementById("courseMessage");
+      const yearSelect = document.getElementById("yearSelect");
+      const sectionSelect = document.getElementById("sectionSelect");
+
+      districtSelect.disabled = true;
+      institutionSelect.disabled = true;
+      courseSelect.disabled = true;
+      yearSelect.disabled = true;
+      sectionSelect.disabled = true;
+
+      districtMsg.textContent = "";
+      institutionMsg.textContent = "";
+      courseMsg.textContent = "";
+      document.getElementById("sectionMessage").textContent = "";
+
+      const btn = document.getElementById("btnCompleteProfile");
+      btn.disabled = true;
+      btn.classList.add("btn-disabled");
+
+      if (!val) {
+        msg.textContent = "";
+        return;
+      }
+      if (val !== "Andhra Pradesh") {
+        msg.textContent = "Our app is not available in this state yet.";
+        msg.className = "inline-message inline-error";
+      } else {
+        msg.textContent = "";
+        msg.className = "inline-message inline-info";
+        districtSelect.disabled = false;
+      }
+    });
+
+    document.getElementById("studentDistrict").addEventListener("change", e => {
+      const val = e.target.value;
+      state.profile.district = val;
+      const msg = document.getElementById("districtMessage");
+      const institutionSelect = document.getElementById("institutionSelect");
+      const institutionMsg = document.getElementById("institutionMessage");
+      const courseSelect = document.getElementById("courseSelect");
+      const courseMsg = document.getElementById("courseMessage");
+      const yearSelect = document.getElementById("yearSelect");
+      const sectionSelect = document.getElementById("sectionSelect");
+
+      institutionSelect.disabled = true;
+      courseSelect.disabled = true;
+      yearSelect.disabled = true;
+      sectionSelect.disabled = true;
+
+      institutionMsg.textContent = "";
+      courseMsg.textContent = "";
+      document.getElementById("sectionMessage").textContent = "";
+      const btn = document.getElementById("btnCompleteProfile");
+      btn.disabled = true;
+      btn.classList.add("btn-disabled");
+
+      if (!val) {
+        msg.textContent = "";
+        return;
+      }
+      if (val !== "Srikakulam") {
+        msg.textContent = "Data is not available for this district yet.";
+        msg.className = "inline-message inline-error";
+      } else {
+        msg.textContent = "";
+        msg.className = "inline-message inline-info";
+        institutionSelect.disabled = false;
+      }
+    });
+
+    document.getElementById("institutionSelect").addEventListener("change", e => {
+      const val = e.target.value;
+      state.profile.institution = val;
+      const msg = document.getElementById("institutionMessage");
+      const courseSelect = document.getElementById("courseSelect");
+      const courseMsg = document.getElementById("courseMessage");
+      const yearSelect = document.getElementById("yearSelect");
+      const sectionSelect = document.getElementById("sectionSelect");
+
+      courseSelect.disabled = true;
+      yearSelect.disabled = true;
+      sectionSelect.disabled = true;
+
+      courseMsg.textContent = "";
+      document.getElementById("sectionMessage").textContent = "";
+      const btn = document.getElementById("btnCompleteProfile");
+      btn.disabled = true;
+      btn.classList.add("btn-disabled");
+
+      if (!val) {
+        msg.textContent = "";
+        return;
+      }
+      if (val !== "Sri Sivani College of Engineering, Chilakapalem, Etcherla") {
+        msg.textContent = "No data available for this institution yet.";
+        msg.className = "inline-message inline-error";
+      } else {
+        msg.textContent = "";
+        msg.className = "inline-message inline-info";
+        courseSelect.disabled = false;
+      }
+    });
+
+    document.getElementById("courseSelect").addEventListener("change", e => {
+      const val = e.target.value;
+      state.profile.course = val;
+      const msg = document.getElementById("courseMessage");
+      const yearSelect = document.getElementById("yearSelect");
+      const sectionSelect = document.getElementById("sectionSelect");
+
+      yearSelect.disabled = true;
+      sectionSelect.disabled = true;
+      document.getElementById("sectionMessage").textContent = "";
+
+      const btn = document.getElementById("btnCompleteProfile");
+      btn.disabled = true;
+      btn.classList.add("btn-disabled");
+
+      const targetCourse =
+        "B.Tech (UG Engineering, 4 years) – Computer Science and Engineering (CSE)";
+      if (!val) {
+        msg.textContent = "";
+        return;
+      }
+      if (val !== targetCourse) {
+        msg.textContent = "Timetable data is not available for this course yet.";
+        msg.className = "inline-message inline-error";
+      } else {
+        msg.textContent = "";
+        msg.className = "inline-message inline-info";
+        yearSelect.disabled = false;
+      }
+    });
+
+    document.getElementById("yearSelect").addEventListener("change", e => {
+      const val = e.target.value;
+      state.profile.year = val;
+      const sectionSelect = document.getElementById("sectionSelect");
+      const sectionMsg = document.getElementById("sectionMessage");
+      const btn = document.getElementById("btnCompleteProfile");
+
+      sectionSelect.disabled = true;
+      sectionMsg.textContent = "";
+      btn.disabled = true;
+      btn.classList.add("btn-disabled");
+
+      if (!val) {
+        sectionMsg.textContent = "";
+        return;
+      }
+      if (val !== "2") {
+        sectionMsg.textContent =
+          "Only 2nd year timetable is configured right now.";
+        sectionMsg.className = "inline-message inline-error";
+      } else {
+        sectionMsg.textContent =
+          "Select your section. Currently only CSE A has timetable data.";
+        sectionMsg.className = "inline-message inline-info";
+        sectionSelect.disabled = false;
+      }
+    });
+
+    document.getElementById("sectionSelect").addEventListener("change", e => {
+      const val = e.target.value;
+      state.profile.section = val;
+      const msg = document.getElementById("sectionMessage");
+      const btn = document.getElementById("btnCompleteProfile");
+
+      if (!val) {
+        msg.textContent = "";
+        btn.disabled = true;
+        btn.classList.add("btn-disabled");
+        return;
+      }
+      if (val !== "CSE A") {
+        msg.textContent = "Timetable data is not available for this section yet.";
+        msg.className = "inline-message inline-error";
+        btn.disabled = true;
+        btn.classList.add("btn-disabled");
+      } else {
+        msg.textContent = "You are ready to complete registration.";
+        msg.className = "inline-message inline-info";
+        btn.disabled = false;
+        btn.classList.remove("btn-disabled");
+      }
+    });
+
+    document.getElementById("btnCompleteProfile").addEventListener("click", () => {
+      const name = document.getElementById("studentName").value.trim();
+      if (!name) {
+        alert("Please enter your name before completing registration.");
+        return;
+      }
+      state.student.name = name;
+      initAutoFollowFaculty();
+      updateAccountUI();
+      showScreen("home");
+    });
+
+    document.getElementById("btnGoTimetable").addEventListener("click", () => {
+      showScreen("timetable");
+    });
+
+    document
+      .getElementById("btnBackHomeFromTimetable")
+      .addEventListener("click", () => {
+        showScreen("home");
+      });
+
+    document.getElementById("btnGoConnect").addEventListener("click", () => {
+      renderNotices();
+      renderConnectFeed();
+      showScreen("connect");
+    });
+
+    document
+      .getElementById("btnBackHomeFromConnect")
+      .addEventListener("click", () => {
+        showScreen("home");
+      });
+
+    document.getElementById("btnCloseOverlay").addEventListener("click", () => {
+      closeFeedbackOverlay();
+    });
+
+    document.getElementById("overlayFeedback").addEventListener("click", e => {
+      if (e.target.id === "overlayFeedback") {
+        closeFeedbackOverlay();
+      }
+    });
+
+    document.getElementById("btnLike").addEventListener("click", () => {
+      handleVote("like");
+    });
+    document.getElementById("btnDislike").addEventListener("click", () => {
+      handleVote("dislike");
+    });
+    document.getElementById("btnSendComment").addEventListener("click", () => {
+      handleSendComment();
+    });
+
+    document.getElementById("btnSaveAccount").addEventListener("click", () => {
+      const desc = document.getElementById("accountDescription").value.trim();
+      const roll = prompt(
+        "Enter / Update your roll number",
+        state.student.roll || ""
+      );
+      if (roll !== null) {
+        state.student.roll = roll.trim();
+      }
+      state.student.description = desc;
+      updateAccountUI();
+      alert("Profile updated successfully!");
+    });
+
+    /* =========== ROLE SELECTION =========== */
+    document.getElementById("btnStudentRole").addEventListener("click", () => {
+      state.userRole = "student";
+      showScreen("login");
+    });
+
+    document.getElementById("btnFacultyRole").addEventListener("click", () => {
+      showScreen("faculty-password");
+    });
+
+    /* =========== FACULTY PASSWORD =========== */
+    document.getElementById("btnVerifyFacultyPassword").addEventListener("click", () => {
+      const password = document.getElementById("facultyPassword").value.trim();
+      const errorEl = document.getElementById("facultyPasswordError");
+      
+      if (password === "09876") {
+        state.userRole = "faculty";
+        errorEl.textContent = "";
+        showScreen("faculty-login");
+      } else {
+        errorEl.textContent = "Invalid faculty password. Please try again.";
+        errorEl.className = "inline-message inline-error";
+      }
+    });
+
+    document.getElementById("btnBackToRoleSelect").addEventListener("click", () => {
+      showScreen("role-select");
+    });
+
+    /* =========== FACULTY LOGIN =========== */
+    document.getElementById("btnFacultyLogin").addEventListener("click", () => {
+      const email = document.getElementById("facultyLoginEmail").value.trim();
+      const pwd = document.getElementById("facultyLoginPassword").value.trim();
+      const info = document.getElementById("facultyLoginInfo");
+      
+      if (!email || !email.includes("@")) {
+        info.textContent = "Enter a valid email to continue.";
+        info.className = "inline-message inline-error";
+        return;
+      }
+      if (!pwd) {
+        info.textContent = "Enter your password.";
+        info.className = "inline-message inline-error";
+        return;
+      }
+      
+      state.facultyLoggedIn = true;
+      state.faculty.email = email;
+      info.textContent = "";
+      showScreen("faculty-home");
+    });
+
+    document.getElementById("linkBackToRoleFromLogin").addEventListener("click", () => {
+      showScreen("role-select");
+    });
+
+    /* =========== FACULTY HOME =========== */
+    document.getElementById("facultyTimeTableCard").addEventListener("click", () => {
+      showScreen("branch-select");
+    });
+
+    document.getElementById("facultyConnectCard").addEventListener("click", () => {
+      renderFacultyConnect();
+      showScreen("faculty-connect");
+    });
+
+    document.getElementById("facultyProfileCard").addEventListener("click", () => {
+      alert("Faculty profile editing is coming soon!");
+    });
+
+    document.getElementById("facultyLogoutCard").addEventListener("click", () => {
+      state.facultyLoggedIn = false;
+      state.userRole = null;
+      showScreen("role-select");
+    });
+
+    /* =========== BRANCH SELECTION =========== */
+    document.getElementById("btnBranchCSE").addEventListener("click", () => {
+      renderFacultyTimetable();
+      showScreen("faculty-timetable");
+    });
+
+    document.getElementById("btnBranchECE").addEventListener("click", () => {
+      alert("Data not available for Electronics and Communication Engineering (ECE). Please select CSE.");
+    });
+
+    document.getElementById("btnBackToFacultyHome").addEventListener("click", () => {
+      showScreen("faculty-home");
+    });
+
+    document.getElementById("btnBackFromFacultyTimetable").addEventListener("click", () => {
+      showScreen("faculty-home");
+    });
+
+    document.getElementById("btnBackFromFacultyConnect").addEventListener("click", () => {
+      showScreen("faculty-home");
+    });
+
+    /* =========== FACULTY TIMETABLE =========== */
+    function renderFacultyTimetable() {
+      const area = document.getElementById("facultyTimetableArea");
+      area.innerHTML = "";
+      
+      const DAYS_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      
+      // Create table
+      const table = document.createElement("table");
+      table.className = "timetable";
+      
+      // Header row
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      headerRow.innerHTML = "<th>Day / Period</th>";
+      PERIODS.forEach((p, i) => {
+        headerRow.innerHTML += `<th>P${p.idx}<br><span style="font-size:9px;color:var(--muted);">${p.start}-${p.end}</span></th>`;
+      });
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+      
+      // Body rows
+      const tbody = document.createElement("tbody");
+      DAYS_ORDER.forEach(day => {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td style="font-weight:600;">${day}</td>`;
+        
+        const subjects = TIMETABLE[day] || [];
+        subjects.forEach((subject, periodIdx) => {
+          const td = document.createElement("td");
+          td.textContent = subject || "-";
+          
+          // Only enable DBMS and DBMS LAB cells for faculty
+          const isDBMS = subject === "DBMS" || subject === "DBMS LAB";
+          
+          if (isDBMS && subject) {
+            td.classList.add("faculty-cell-enabled");
+            td.addEventListener("click", () => {
+              openFacultyFeedbackOverlay(day, periodIdx + 1, subject);
+            });
+          } else if (subject) {
+            td.classList.add("faculty-cell-disabled");
+            td.addEventListener("click", () => {
+              alert("You can only access your own subject (DBMS). Other subjects are managed by their respective faculty.");
+            });
+          }
+          
+          row.appendChild(td);
+        });
+        
+        tbody.appendChild(row);
+      });
+      table.appendChild(tbody);
+      area.appendChild(table);
+    }
+
+    /* =========== FACULTY FEEDBACK OVERLAY =========== */
+    let currentFacultyOverlayKey = null;
+    let currentFacultySubject = null;
+
+    function openFacultyFeedbackOverlay(day, periodIdx, subject) {
+      const key = day + "-P" + periodIdx;
+      currentFacultyOverlayKey = key;
+      currentFacultySubject = subject;
+      
+      document.getElementById("facultyOverlayTitle").textContent = subject + " - Period " + periodIdx;
+      document.getElementById("facultyOverlaySubtitle").textContent = day + " - Period " + periodIdx;
+      
+      // Set topic
+      const savedTopic = state.facultyTopics[key] || "Introduction to Database Management Systems - Covered ER diagrams, entity relationships, and basic normalization concepts.";
+      document.getElementById("facultyTopicText").textContent = savedTopic;
+      document.getElementById("facultyTopicEdit").value = savedTopic;
+      
+      // Render uploaded resources
+      renderFacultyUploadedResources(key);
+      
+      // Render positivity meter
+      renderPositivityMeter(key);
+      
+      // Render anonymous comments
+      renderAnonymousComments(key);
+      
+      document.getElementById("overlayFacultyFeedback").classList.add("active");
+    }
+
+    function closeFacultyFeedbackOverlay() {
+      document.getElementById("overlayFacultyFeedback").classList.remove("active");
+      document.getElementById("uploadForm").classList.remove("active");
+      currentFacultyOverlayKey = null;
+      currentFacultySubject = null;
+    }
+
+    document.getElementById("btnCloseFacultyOverlay").addEventListener("click", closeFacultyFeedbackOverlay);
+
+    // Save topic
+    document.getElementById("btnSaveTopic").addEventListener("click", () => {
+      const topic = document.getElementById("facultyTopicEdit").value.trim();
+      if (topic && currentFacultyOverlayKey) {
+        state.facultyTopics[currentFacultyOverlayKey] = topic;
+        document.getElementById("facultyTopicText").textContent = topic;
+        showToast("Topic saved successfully!", "success");
+      }
+    });
+
+    // Upload buttons
+    let currentUploadType = null;
+    document.querySelectorAll(".upload-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const type = btn.dataset.type;
+        currentUploadType = type;
+        
+        const titles = {
+          pdf: "Upload PDF",
+          youtube: "Add YouTube Link",
+          link: "Add External Link",
+          image: "Upload Image"
+        };
+        
+        document.getElementById("uploadFormTitle").textContent = titles[type] || "Upload Resource";
+        document.getElementById("uploadTitle").value = "";
+        document.getElementById("uploadUrl").value = "";
+        document.getElementById("uploadForm").classList.add("active");
+      });
+    });
+
+    document.getElementById("btnCancelUpload").addEventListener("click", () => {
+      document.getElementById("uploadForm").classList.remove("active");
+    });
+
+    document.getElementById("btnUploadResource").addEventListener("click", () => {
+      const title = document.getElementById("uploadTitle").value.trim();
+      const url = document.getElementById("uploadUrl").value.trim();
+      
+      if (!title || !url) {
+        alert("Please enter both title and URL.");
+        return;
+      }
+      
+      if (!state.facultyUploadedResources[currentFacultyOverlayKey]) {
+        state.facultyUploadedResources[currentFacultyOverlayKey] = [];
+      }
+      
+      state.facultyUploadedResources[currentFacultyOverlayKey].push({
+        type: currentUploadType,
+        title: title,
+        url: url,
+        uploadedBy: state.faculty.name,
+        date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+      });
+      
+      renderFacultyUploadedResources(currentFacultyOverlayKey);
+      document.getElementById("uploadForm").classList.remove("active");
+      showToast("Resource uploaded successfully!", "success");
+    });
+
+    function renderFacultyUploadedResources(key) {
+      const container = document.getElementById("uploadedResourcesList");
+      container.innerHTML = "";
+      
+      // Get resources from SUBJECT_RESOURCES for the subject
+      const subjectResources = SUBJECT_RESOURCES[currentFacultySubject] || [];
+      const uploadedResources = state.facultyUploadedResources[key] || [];
+      const allResources = [...subjectResources, ...uploadedResources];
+      
+      if (allResources.length === 0) {
+        container.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:10px;">No resources uploaded yet.</div>';
+        return;
+      }
+      
+      allResources.forEach((resource, idx) => {
+        const icons = {
+          pdf: "📄",
+          youtube: "▶️",
+          link: "🔗",
+          image: "🖼️"
+        };
+        
+        const div = document.createElement("div");
+        div.className = "uploaded-resource-item";
+        div.innerHTML = `
+          <span class="uploaded-resource-icon">${icons[resource.type] || "📁"}</span>
+          <span class="uploaded-resource-title">${resource.title}</span>
+          <a href="${resource.url}" target="_blank" style="color:var(--accent);font-size:11px;">Open</a>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderPositivityMeter(key) {
+      // Get votes for this period from student feedback
+      const voteData = state.votes[key] || { likes: 0, dislikes: 0 };
+      
+      // Add some demo data if no votes
+      const likes = voteData.likes || Math.floor(Math.random() * 50) + 30;
+      const dislikes = voteData.dislikes || Math.floor(Math.random() * 20) + 5;
+      const total = likes + dislikes;
+      const positivity = total > 0 ? Math.round((likes / total) * 100) : 75;
+      
+      document.getElementById("positivityBar").style.width = positivity + "%";
+      document.getElementById("positivityValue").textContent = positivity + "%";
+      document.getElementById("positivityLikes").textContent = likes + " Likes";
+      document.getElementById("positivityDislikes").textContent = dislikes + " Dislikes";
+      
+      const comments = (state.comments[key] || []).length || Math.floor(Math.random() * 15) + 5;
+      document.getElementById("positivityComments").textContent = comments + " Comments";
+    }
+
+    function renderAnonymousComments(key) {
+      const container = document.getElementById("anonymousCommentsList");
+      container.innerHTML = "";
+      
+      // Get comments from state or use demo comments
+      const comments = state.comments[key] || [];
+      
+      // Demo comments if none exist
+      const demoComments = [
+        { text: "The explanation of ER diagrams was very clear. Could you share more examples?", time: "2 hours ago" },
+        { text: "I didn't understand the normalization part. Can we have a revision session?", time: "3 hours ago" },
+        { text: "Great class! The practical examples really helped understand the concepts.", time: "4 hours ago" },
+        { text: "Please share the PPT used in class.", time: "5 hours ago" },
+        { text: "The pace was a bit fast. Would appreciate if you slow down for complex topics.", time: "Yesterday" }
+      ];
+      
+      const allComments = comments.length > 0 ? comments : demoComments;
+      
+      allComments.forEach((comment, idx) => {
+        const commentText = typeof comment === 'string' ? comment : comment.text;
+        const commentTime = typeof comment === 'string' ? 'Recently' : comment.time;
+        const commentId = key + "-" + idx;
+        
+        const div = document.createElement("div");
+        div.className = "anonymous-comment";
+        
+        const replyHtml = state.facultyReplies[commentId] 
+          ? `<div class="faculty-reply-sent">Your reply: ${state.facultyReplies[commentId]}</div>`
+          : `<div class="faculty-reply-input">
+               <input type="text" placeholder="Reply to this feedback..." id="reply-${commentId}" />
+               <button class="faculty-reply-btn" onclick="sendFacultyReply('${commentId}')">Reply</button>
+             </div>`;
+        
+        div.innerHTML = `
+          <div class="anonymous-comment-header">
+            <span class="anonymous-label">Anonymous Student</span>
+            <span class="anonymous-comment-time">${commentTime}</span>
+          </div>
+          <div class="anonymous-comment-text">${commentText}</div>
+          ${replyHtml}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function sendFacultyReply(commentId) {
+      const input = document.getElementById("reply-" + commentId);
+      const reply = input.value.trim();
+      
+      if (!reply) {
+        alert("Please enter a reply.");
+        return;
+      }
+      
+      state.facultyReplies[commentId] = reply;
+      renderAnonymousComments(currentFacultyOverlayKey);
+      showToast("Reply sent to student!", "success");
+    }
+
+    /* =========== FACULTY CONNECT =========== */
+    function renderFacultyConnect() {
+      // Render notices
+      const noticesList = document.getElementById("facultyNoticesList");
+      noticesList.innerHTML = "";
+      
+      const allNotices = [...NOTICES, ...state.facultyNotices];
+      allNotices.forEach(notice => {
+        const div = document.createElement("div");
+        div.className = "notice-item";
+        div.innerHTML = `<span style="color:#facc15;">•</span> ${notice}`;
+        noticesList.appendChild(div);
+      });
+      
+      // Render feed
+      const feed = document.getElementById("facultyConnectFeed");
+      feed.innerHTML = "";
+      
+      const allTweets = [...TWEETS_STUDENTS, ...state.tweets].slice(0, 20);
+      allTweets.forEach((tweet, idx) => {
+        const div = document.createElement("div");
+        div.className = "tweet";
+        div.innerHTML = `
+          <div class="tweet-avatar">${initialsFromName(tweet.name)}</div>
+          <div class="tweet-main">
+            <div class="tweet-header">
+              <span class="tweet-name">${tweet.name}</span>
+              <span class="tweet-username">${tweet.username}</span>
+            </div>
+            <div class="tweet-text">${tweet.text}</div>
+            <div class="tweet-meta-row">
+              <div class="tweet-actions">
+                <span class="tweet-action-btn">❤️ ${Math.floor(Math.random() * 50)}</span>
+                <span class="tweet-action-btn">💬 ${Math.floor(Math.random() * 20)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        feed.appendChild(div);
+      });
+    }
+
+    // Faculty tweet input
+    document.getElementById("facultyTweetInput").addEventListener("input", (e) => {
+      document.getElementById("btnFacultyPostTweet").disabled = !e.target.value.trim();
+    });
+
+    document.getElementById("btnFacultyPostTweet").addEventListener("click", () => {
+      const text = document.getElementById("facultyTweetInput").value.trim();
+      if (!text) return;
+      
+      state.tweets.unshift({
+        name: state.faculty.name,
+        username: "@mohini_dbms", // Hardcoded for demo
+        text: text,
+        verified: true // Implies faculty or verified user
+      });
+      
+      document.getElementById("facultyTweetInput").value = "";
+      document.getElementById("btnFacultyPostTweet").disabled = true;
+      renderFacultyConnect();
+      showToast("Post shared successfully!", "success");
+    });
+
+    // Upload notice
+    document.getElementById("btnUploadNotice").addEventListener("click", () => {
+      const noticeText = document.getElementById("facultyNoticeInput").value.trim();
+      if (!noticeText) {
+        alert("Please enter a notice to upload.");
+        return;
+      }
+      
+      state.facultyNotices.unshift(noticeText);
+      document.getElementById("facultyNoticeInput").value = "";
+      renderFacultyConnect();
+      showToast("Notice uploaded successfully!", "success");
+    });
+
+    /* =========== TOAST NOTIFICATION =========== */
+    function showToast(message, type = "success") {
+      // Remove existing toast
+      const existingToast = document.querySelector(".toast-notification");
+      if (existingToast) existingToast.remove();
+      
+      const toast = document.createElement("div");
+      toast.className = "toast-notification";
+      toast.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 24px;
+        background: ${type === "success" ? "#22c55e" : "#ef4444"};
+        color: white;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        z-index: 10000;
+        animation: fadeInUp 0.3s ease;
+      `;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    // Add CSS animation
+    const style = document.createElement("style");
+    style.textContent = `
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translate(-50%, 20px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    /* =========== INIT =========== */
+    // Start at role selection screen
+    showScreen("role-select");
+
+    // Initialize faculty account UI based on default faculty state
+    function initializeFacultyAccountUI() {
+      document.getElementById("facultyAccountName").textContent = state.faculty.name;
+      document.getElementById("facultyAccountSubject").textContent = state.faculty.subject;
+      document.getElementById("facultyAccountDepartment").textContent = state.faculty.department;
+      document.getElementById("facultyAccountAvatar").textContent = initialsFromName(state.faculty.name);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initializeApp();
+      initializeFacultyAccountUI(); // Initialize faculty account UI
+    });
+
+  </script>
+</body>
+</html>
